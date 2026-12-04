@@ -84,6 +84,23 @@ export function RokhDiagram({ dict, rtl = false }: { dict: Dict; rtl?: boolean }
   const [book, setBook] = useState<number[]>(() => [0.55, 0.8, 0.4, 0.65, 0.7, 0.5, 0.9, 0.35]);
   const live = useRef(false);
 
+  // The socket pill hugs its label: a rough guess for the first paint, then the real width
+  // once the font has loaded (the label's length differs per language).
+  const chipTextRef = useRef<SVGTextElement>(null);
+  const [chipW, setChipW] = useState(() => Math.round(d.socket.length * 7.4) + 46);
+  useEffect(() => {
+    let alive = true;
+    const measure = () => {
+      const w = chipTextRef.current?.getComputedTextLength();
+      if (alive && w) setChipW(Math.ceil(w) + 46);
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    return () => {
+      alive = false;
+    };
+  }, [d.socket]);
+
   useDiagram(ref, (_q, loop) => {
     // The loop only flips a flag; the stream below reads it, so it also pauses off-screen.
     loop.call(() => (live.current = true)).to({}, { duration: 1 });
@@ -172,11 +189,12 @@ export function RokhDiagram({ dict, rtl = false }: { dict: Dict; rtl?: boolean }
 
       {/* socket chip */}
       <g data-pop>
-        <rect x="16" y="16" width="176" height="30" rx="15" className="fill-bg stroke-line-strong" />
-        <circle cx={rtl ? 30 : 34} cy="31" r="4" className="fill-ok">
+        <rect x="16" y="16" width={chipW} height="30" rx="15" className="fill-bg stroke-line-strong" />
+        <circle cx="32" cy="31" r="4" className="fill-ok">
           <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" />
         </circle>
-        <text x={rtl ? 180 : 48} y="35.5" style={fa} className="fill-text font-mono text-[12px]">{d.socket}</text>
+        {/* Text always begins at x=46 (after the dot); in RTL its "end" is its left edge. */}
+        <text ref={chipTextRef} x="46" y="35.5" style={fa} textAnchor={rtl ? "end" : "start"} className="fill-text font-mono text-[12px]">{d.socket}</text>
       </g>
 
       {/* grid */}
