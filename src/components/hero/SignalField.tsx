@@ -65,7 +65,7 @@ export function SignalField({ className = "" }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const rand = mulberry32(1379);
-      const gap = w < 640 ? 76 : 88;
+      const gap = w < 640 ? 64 : 72;
       const cols = Math.ceil(w / gap) + 1;
       const rows = Math.ceil(h / gap) + 1;
       nodes = [];
@@ -78,7 +78,7 @@ export function SignalField({ className = "" }: { className?: string }) {
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const i = at(r, c);
-          for (const [dr, dc, p] of [[0, 1, 0.32], [1, 0, 0.32], [1, 1, 0.08], [1, -1, 0.08]] as const) {
+          for (const [dr, dc, p] of [[0, 1, 0.42], [1, 0, 0.42], [1, 1, 0.14], [1, -1, 0.14]] as const) {
             const j = at(r + dr, c + dc);
             if (j !== -1 && rand() < p) {
               nodes[i].links.push(j);
@@ -88,7 +88,7 @@ export function SignalField({ className = "" }: { className?: string }) {
         }
       }
       const linked = nodes.map((n, i) => (n.links.length ? i : -1)).filter((i) => i !== -1);
-      const count = Math.round((w * h) / 90000);
+      const count = Math.round((w * h) / 52000);
       packets = Array.from({ length: count }, () => {
         const from = linked[Math.floor(rand() * linked.length)];
         const to = nodes[from].links[Math.floor(rand() * nodes[from].links.length)];
