@@ -26,19 +26,61 @@ function nextPrice(prev: number, r: () => number) {
 }
 
 const toY = (v: number) => Y1 - v * (Y1 - Y0);
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const toPath = (pts: (readonly [number, number])[]) =>
+  pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" ");
+
+/**
+ * Geometry for one frame. `s` holds N values at rest, or N + 1 while a new value slides in;
+ * `t` (0 → 1) is how far that slide has gone. Everything (line, head dot, label) comes from the
+ * same t, so the line always ends exactly at the dot, which sits on the right edge and glides
+ * from the old price to the new one.
+ */
+function frame(s: number[], t: number) {
+  const n = s.length;
+  const incoming = n > N;
+  const tt = incoming ? t : 0;
+  const pts = s.map((v, i) => [X0 + (i - tt) * DX, toY(v)] as const);
+  const k = incoming ? n - 2 : n - 1; // last point at or left of the right edge
+  const value = incoming ? lerp(s[n - 2], s[n - 1], tt) : s[n - 1];
+  const head = [X1, toY(value)] as const;
+
+  const visible = pts.filter(([x]) => x < X1 - 0.01);
+  visible.push(head);
+  const line = toPath(visible);
+  const area = `${line} L ${X1} ${Y1} L ${visible[0][0].toFixed(2)} ${Y1} Z`;
+  // The highlighted tail: the last DX of the line, ending at the head.
+  const tail = toPath([[X1 - DX, lerp(pts[k - 1][1], pts[k][1], tt)], pts[k], head]);
+  return { line, area, tail, head, value };
+}
+
+const labelTransform = (y: number) => `translate(${X1 - 64} ${Math.max(Y0 - 4, y - 34).toFixed(2)})`;
 
 export function RokhDiagram({ dict, rtl = false }: { dict: Dict; rtl?: boolean }) {
   const fa = rtl ? { direction: "rtl" as const } : undefined;
   const ref = useRef<SVGSVGElement>(null);
-  const shift = useRef<SVGGElement>(null);
+  const areaRef = useRef<SVGPathElement>(null);
+  const lineRef = useRef<SVGPathElement>(null);
+  const tailRef = useRef<SVGPathElement>(null);
+  const haloRef = useRef<SVGCircleElement>(null);
+  const rippleRef = useRef<SVGCircleElement>(null);
+  const dotRef = useRef<SVGCircleElement>(null);
+  const labelRef = useRef<SVGGElement>(null);
+  const labelBgRef = useRef<SVGRectElement>(null);
+  const labelTextRef = useRef<SVGTextElement>(null);
   const rand = useRef(seeded(42));
   const d = dict.diagrams.rokh;
-  const [series, setSeries] = useState<number[]>(() => {
+
+  // The first frame is rendered by React (so it exists without JS); after that the chart is
+  // drawn straight to the DOM every animation frame, and these props never change again.
+  const [initial] = useState(() => {
     const r = seeded(7);
     const s = [0.45];
     for (let i = 1; i < N; i++) s.push(nextPrice(s[i - 1], r));
-    return s;
+    return { series: s, f: frame(s, 0), up: s[N - 1] >= s[N - 2] };
   });
+  const series = useRef(initial.series);
+  const [last, setLast] = useState(initial.series[N - 1]);
   const [book, setBook] = useState<number[]>(() => [0.55, 0.8, 0.4, 0.65, 0.7, 0.5, 0.9, 0.35]);
   const live = useRef(false);
 
@@ -50,40 +92,71 @@ export function RokhDiagram({ dict, rtl = false }: { dict: Dict; rtl?: boolean }
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
+
+    const draw = (t: number) => {
+      const f = frame(series.current, t);
+      areaRef.current?.setAttribute("d", f.area);
+      lineRef.current?.setAttribute("d", f.line);
+      tailRef.current?.setAttribute("d", f.tail);
+      const cy = f.head[1].toFixed(2);
+      haloRef.current?.setAttribute("cy", cy);
+      rippleRef.current?.setAttribute("cy", cy);
+      dotRef.current?.setAttribute("cy", cy);
+      labelRef.current?.setAttribute("transform", labelTransform(f.head[1]));
+      const text = labelTextRef.current?.firstChild;
+      if (text) text.nodeValue = (f.value * 100).toFixed(1);
+    };
+
     let visible = false;
+    let tween: gsap.core.Tween | null = null;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     if (ref.current) io.observe(ref.current);
+
     const id = setInterval(() => {
-      if (!visible || !live.current || !shift.current) return;
-      // Slide the line one step left, then swap in the new data at rest:
-      // the chart never re-lays out, only the newest point is new.
-      gsap.fromTo(
-        shift.current,
-        { x: 0 },
-        {
-          x: -DX,
-          duration: 0.7,
-          ease: "power2.inOut",
-          onComplete: () => {
-            setSeries((s) => [...s.slice(1), nextPrice(s[s.length - 1], rand.current)]);
-            gsap.set(shift.current, { x: 0 });
-          },
+      if (!visible || !live.current) return;
+      tween?.progress(1); // never stack two slides
+
+      const s = series.current;
+      const next = nextPrice(s[s.length - 1], rand.current);
+      const up = next >= s[s.length - 1];
+      series.current = [...s, next];
+
+      labelBgRef.current?.classList.toggle("fill-ok", up);
+      labelBgRef.current?.classList.toggle("fill-danger", !up);
+      if (rippleRef.current) {
+        gsap.fromTo(
+          rippleRef.current,
+          { attr: { r: 5 }, opacity: 0.45 },
+          { attr: { r: 18 }, opacity: 0, duration: 1, ease: "power2.out" },
+        );
+      }
+
+      const p = { t: 0 };
+      tween = gsap.to(p, {
+        t: 1,
+        duration: 0.9,
+        ease: "sine.inOut",
+        onUpdate: () => draw(p.t),
+        onComplete: () => {
+          // Drop the point that scrolled off; frame(N, 0) is identical to frame(N + 1, 1).
+          series.current = series.current.slice(1);
+          draw(0);
+          tween = null;
         },
-      );
+      });
+
+      setLast(next);
       setBook((b) => b.map((v) => Math.min(1, Math.max(0.15, v + (rand.current() - 0.5) * 0.35))));
     }, 1100);
+
     return () => {
       clearInterval(id);
+      tween?.kill();
       io.disconnect();
     };
   }, []);
 
-  const pts = series.map((v, i) => [X0 + i * DX, toY(v)] as const);
-  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
-  const area = `${line} L ${X1} ${Y1} L ${X0} ${Y1} Z`;
-  const [lx, ly] = pts[pts.length - 1];
-  const [px, py] = pts[pts.length - 2];
-  const up = series[N - 1] >= series[N - 2];
+  const { f } = initial;
 
   return (
     <svg ref={ref} viewBox="0 0 560 420" className="diagram block h-auto w-full" role="img" aria-label={`${d.socket}. ${d.last}.`}>
@@ -93,7 +166,7 @@ export function RokhDiagram({ dict, rtl = false }: { dict: Dict; rtl?: boolean }
           <stop offset="1" className="[stop-color:var(--accent)]" stopOpacity="0" />
         </linearGradient>
         <clipPath id="rokh-clip">
-          <rect x={X0} y={Y0 - 20} width={X1 - X0} height={Y1 - Y0 + 40} />
+          <rect x={X0} y={Y0 - 20} width={X1 - X0 + 20} height={Y1 - Y0 + 40} />
         </clipPath>
       </defs>
 
@@ -113,20 +186,19 @@ export function RokhDiagram({ dict, rtl = false }: { dict: Dict; rtl?: boolean }
         ))}
       </g>
 
-      {/* price line */}
+      {/* price line: drawn imperatively after mount, see draw() */}
       <g clipPath="url(#rokh-clip)">
-        <g ref={shift}>
-          <path d={area} fill="url(#rokh-area)" />
-          <path data-draw d={line} className="fill-none stroke-text" strokeOpacity="0.55" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d={`M${px} ${py} L${lx} ${ly}`} className="fill-none stroke-accent" strokeWidth="2.5" strokeLinecap="round" />
-        </g>
+        <path ref={areaRef} d={f.area} fill="url(#rokh-area)" />
+        <path ref={lineRef} data-draw d={f.line} className="fill-none stroke-text" strokeOpacity="0.55" strokeWidth="1.5" strokeLinejoin="round" />
+        <path ref={tailRef} d={f.tail} className="fill-none stroke-accent" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </g>
-      <circle cx={lx} cy={ly} r="9" className="fill-accent" opacity="0.2" />
-      <circle cx={lx} cy={ly} r="4" className="fill-accent" />
-      <g transform={`translate(${lx - 64} ${Math.max(Y0 - 4, ly - 34)})`}>
-        <rect width="58" height="22" rx="6" className={up ? "fill-ok" : "fill-danger"} />
-        <text x="29" y="15" textAnchor="middle" className="fill-bg font-mono text-[11px] font-semibold">
-          {(series[N - 1] * 100).toFixed(1)}
+      <circle ref={rippleRef} cx={X1} cy={f.head[1]} r="5" className="fill-none stroke-accent" strokeWidth="1.5" opacity="0" />
+      <circle ref={haloRef} cx={X1} cy={f.head[1]} r="9" className="fill-accent" opacity="0.2" />
+      <circle ref={dotRef} cx={X1} cy={f.head[1]} r="4" className="fill-accent" />
+      <g ref={labelRef} transform={labelTransform(f.head[1])}>
+        <rect ref={labelBgRef} width="58" height="22" rx="6" className={initial.up ? "fill-ok" : "fill-danger"} style={{ transition: "fill .3s" }} />
+        <text ref={labelTextRef} x="29" y="15" textAnchor="middle" className="fill-bg font-mono text-[11px] font-semibold">
+          {(f.value * 100).toFixed(1)}
         </text>
       </g>
       <text data-pop x={rtl ? X1 : X0} y="404" style={fa} className="fill-muted text-[12px]">{rtl ? d.last : `↳ ${d.last}`}</text>
@@ -142,7 +214,7 @@ export function RokhDiagram({ dict, rtl = false }: { dict: Dict; rtl?: boolean }
             <g key={i}>
               <rect x={544 - w} y={y} width={w} height="24" rx="4" className={ask ? "fill-danger/20" : "fill-ok/20"} style={{ transition: "x .6s cubic-bezier(.16,1,.3,1), width .6s cubic-bezier(.16,1,.3,1)" }} />
               <text x="410" y={y + 16} className={`font-mono text-[11px] ${ask ? "fill-danger" : "fill-ok"}`}>
-                {(series[N - 1] * 100 + (ask ? (4 - i) * 0.1 : -(i - 3) * 0.1)).toFixed(1)}
+                {(last * 100 + (ask ? (4 - i) * 0.1 : -(i - 3) * 0.1)).toFixed(1)}
               </text>
             </g>
           );
