@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description: "Full-stack developer · Python/Django, Go, React/Next.js",
   alternates: { canonical: "/en/", languages: { en: "/en/", fa: "/fa/", "x-default": "/en/" } },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
-  openGraph: { images: [{ url: "/og-en.png", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", images: ["/og-en.png"] },
+  openGraph: { images: [{ url: "/og-portrait.jpg", width: 800, height: 800, type: "image/jpeg" }] },
+  twitter: { card: "summary", images: ["/og-portrait.jpg"] },
 };
 
 export const viewport: Viewport = {

@@ -5,9 +5,21 @@ import type { Locale } from "@/i18n";
 
 const en = {
   meta: {
-    title: "Amirhossein Farrokhmehr — Full-stack developer",
+    title: "Amirhossein Farrokhmehr — Full-Stack Developer | Django, Go, Next.js",
     description:
-      "Full-stack developer working with Python/Django, Go and React/Next.js. Selected work, experience and resume of Amirhossein Farrokhmehr.",
+      "Full-stack developer with 5+ years of experience in Python/Django, Go and React/Next.js. Case studies, live projects, work history and resume of Amirhossein Farrokhmehr.",
+    keywords: [
+      "Amirhossein Farrokhmehr",
+      "full-stack developer",
+      "backend developer",
+      "frontend developer",
+      "Django developer",
+      "Go developer",
+      "Next.js developer",
+      "Python developer",
+      "remote developer",
+      "Tehran",
+    ],
   },
   skip: "Skip to content",
   nav: { work: "Work", experience: "Experience", about: "About", contact: "Contact", resume: "Resume" },
@@ -24,8 +36,8 @@ const en = {
     status: "Open to remote and full-time roles",
     first: "Amirhossein",
     last: "Farrokhmehr",
-    lead: "I build web products end to end: the API, the background jobs behind it, and the interface people actually use.",
-    sub: "Five years of it, mostly for startups in travel, trading and e-commerce.",
+    lead: "I build web products end to end, from API design and background processing to the interface people interact with.",
+    sub: "More than five years of experience, mostly with startups in travel, online trading and e-commerce.",
     ctaWork: "See my work",
     ctaResume: "Download resume",
   },
@@ -58,7 +70,7 @@ const en = {
   sides: {
     eyebrow: "How I work",
     title: "Same feature, *both ends*.",
-    body: "Drag the handle. One side is a villa's price calendar; the other is the request and the Go worker that push it to seven booking sites. I usually build both, so the API is shaped by the screen that uses it.",
+    body: "Drag the handle. One side is a villa's pricing calendar; the other is the request behind it and the Go worker that syncs those prices to seven booking platforms. I usually own both sides, so the API is designed around the screen that consumes it.",
     hint: "Drag",
     handle: "Compare the frontend and backend of one feature",
     front: "Frontend",
@@ -75,8 +87,8 @@ const en = {
   },
   work: {
     eyebrow: "Selected work",
-    title: "Things I've *built*.",
-    intro: "Most of this is client work, so the code is private. Each project has a small diagram of how it works, and the ones that are live in production link to the real thing.",
+    title: "Projects I've *built*.",
+    intro: "Most of this is client work, so the source code is private. Each project comes with a short diagram of how it works, and those running in production link to the live product.",
     stack: "Stack",
     live: "Open the live site",
     liveTag: "Live",
@@ -100,11 +112,11 @@ const en = {
   },
   about: {
     eyebrow: "About",
-    title: "A bit *about me*.",
+    title: "Background and *approach*.",
     body: [
-      "I started building websites in 2018 for small local businesses. Since then I've worked mostly with startups in booking, trading, e-commerce and education, usually as the person who connects the frontend to the backend.",
-      "I like problems where a mistake costs money: payments, stock, live prices. Those are the parts I test first. Most of my projects ship in Persian and English, so I build right-to-left layouts properly from the start instead of patching them at the end.",
-      "I'm also finishing an MSc in Computer Networks, which is why I care how a request actually travels.",
+      "I have been building for the web since 2018, starting with projects for small local businesses. Since then I have worked mainly with startups in accommodation booking, online trading, e-commerce and education, often owning both the backend and the frontend of a feature.",
+      "I do my best work on systems where errors carry a direct cost: payments, inventory and real-time pricing. In those areas, data consistency and testing come first. Most of the products I have worked on serve both Persian and English speakers, so I treat right-to-left support as part of the design from day one rather than a fix at the end.",
+      "I am currently completing an MSc in Computer Networks, which shapes how I think about latency, reliability and the path a request takes from the browser to the database.",
     ],
     portraitAlt: "Amirhossein Farrokhmehr",
     education: "Education",
@@ -114,7 +126,7 @@ const en = {
   contact: {
     eyebrow: "Contact",
     title: "Let's *talk*.",
-    body: "I'm looking for a full-time or remote role in backend, frontend or full-stack work. Email is the best way to reach me.",
+    body: "I am open to full-time or remote roles in backend, frontend or full-stack development. Email is the most reliable way to reach me.",
     overlap: "Tehran is UTC+3:30, which overlaps most of the European working day.",
     copy: "Copy email address",
     copied: "Copied",
@@ -133,8 +145,21 @@ export type Dict = typeof en;
 
 const fa: Dict = {
   meta: {
-    title: "امیرحسین فرخ‌مهر — برنامه‌نویس فول‌استک",
-    description: "برنامه‌نویس فول‌استک با Python/Django، Go و React/Next.js. نمونه‌کارها، سوابق کاری و رزومه امیرحسین فرخ‌مهر.",
+    title: "امیرحسین فرخ‌مهر — برنامه‌نویس فول‌استک | Django، Go و Next.js",
+    description:
+      "امیرحسین فرخ‌مهر، برنامه‌نویس فول‌استک با بیش از ۵ سال تجربه در Python/Django، Go و React/Next.js. نمونه‌کارها، پروژه‌های آنلاین، سوابق کاری و رزومه.",
+    keywords: [
+      "امیرحسین فرخ‌مهر",
+      "برنامه‌نویس فول‌استک",
+      "برنامه‌نویس بک‌اند",
+      "برنامه‌نویس فرانت‌اند",
+      "برنامه‌نویس جنگو",
+      "برنامه‌نویس Go",
+      "برنامه‌نویس Next.js",
+      "برنامه‌نویس پایتون",
+      "دورکاری",
+      "Amirhossein Farrokhmehr",
+    ],
   },
   skip: "رفتن به محتوای اصلی",
   nav: { work: "نمونه‌کارها", experience: "سوابق", about: "درباره من", contact: "تماس", resume: "رزومه" },
@@ -151,8 +176,8 @@ const fa: Dict = {
     status: "برای همکاری تمام‌وقت یا دورکاری آماده‌ام",
     first: "امیرحسین",
     last: "فرخ‌مهر",
-    lead: "محصول وب را از اول تا آخر می‌سازم: API، کارهایی که پشت صحنه اجرا می‌شوند و صفحه‌ای که کاربر با آن کار می‌کند.",
-    sub: "پنج سال است این کار را می‌کنم؛ بیشتر برای استارتاپ‌های گردشگری، معاملات و فروشگاه اینترنتی.",
+    lead: "محصولات وب را از ابتدا تا انتها می‌سازم: از طراحی API و پردازش‌های پس‌زمینه تا صفحه‌ای که کاربر با آن تعامل دارد.",
+    sub: "بیش از پنج سال تجربه، عمدتاً در استارتاپ‌های حوزه گردشگری، معاملات آنلاین و تجارت الکترونیک.",
     ctaWork: "نمونه‌کارها",
     ctaResume: "دانلود رزومه",
   },
@@ -185,7 +210,7 @@ const fa: Dict = {
   sides: {
     eyebrow: "روش کارم",
     title: "یک قابلیت، *از هر دو طرف*.",
-    body: "دستگیره را بکشید. یک طرف تقویم قیمت یک ویلاست و طرف دیگر درخواستی که می‌فرستد و worker زبان Go که قیمت‌ها را به هفت سایت رزرو می‌رساند. معمولاً هر دو طرف را خودم می‌نویسم؛ برای همین API از همان اول با صفحه‌ای که از آن استفاده می‌کند جور درمی‌آید.",
+    body: "دستگیره را بکشید. یک سو تقویم قیمت یک ویلاست و سوی دیگر، درخواستی که پشت آن ارسال می‌شود و worker نوشته‌شده با Go که قیمت‌ها را با هفت پلتفرم رزرو همگام می‌کند. معمولاً مسئولیت هر دو سو با خودم است؛ در نتیجه API از ابتدا بر اساس نیاز صفحه‌ای طراحی می‌شود که از آن استفاده می‌کند.",
     hint: "بکشید",
     handle: "مقایسه فرانت‌اند و بک‌اند یک قابلیت",
     front: "فرانت‌اند",
@@ -202,8 +227,8 @@ const fa: Dict = {
   },
   work: {
     eyebrow: "نمونه‌کارها",
-    title: "چیزهایی که *ساخته‌ام*.",
-    intro: "بیشتر این پروژه‌ها سفارشی بوده‌اند و کدشان خصوصی است. کنار هر کدام یک نمودار کوچک گذاشته‌ام که نشان می‌دهد چطور کار می‌کند، و آن‌هایی که الان آنلاین‌اند به خود سایت لینک شده‌اند.",
+    title: "پروژه‌هایی که *ساخته‌ام*.",
+    intro: "بیشتر این پروژه‌ها برای کارفرما انجام شده و کد آن‌ها خصوصی است. برای هر پروژه نموداری کوتاه از نحوه عملکردش آمده و پروژه‌هایی که در حال حاضر در دسترس‌اند به نسخه زنده‌شان لینک شده‌اند.",
     stack: "ابزارها",
     live: "باز کردن سایت",
     liveTag: "آنلاین",
@@ -227,11 +252,11 @@ const fa: Dict = {
   },
   about: {
     eyebrow: "درباره من",
-    title: "کمی *درباره خودم*.",
+    title: "پیشینه و *رویکرد*.",
     body: [
-      "از سال ۹۶ ساختن سایت را شروع کردم، اول برای کسب‌وکارهای کوچک. از آن موقع بیشتر با استارتاپ‌ها کار کرده‌ام؛ رزرو اقامتگاه، معاملات، فروشگاه اینترنتی و آموزش. معمولاً همان کسی بوده‌ام که فرانت و بک‌اند را به هم وصل می‌کند.",
-      "کارهایی را دوست دارم که اشتباه در آن‌ها خرج دارد: پرداخت، موجودی انبار، قیمت لحظه‌ای. اول برای همین بخش‌ها تست می‌نویسم. بیشتر پروژه‌هایم فارسی و انگلیسی بوده‌اند؛ برای همین صفحه راست‌به‌چپ را از اول درست می‌سازم، نه این‌که آخر کار وصله‌اش کنم.",
-      "این روزها دارم ارشد شبکه‌های کامپیوتری را تمام می‌کنم؛ به همین خاطر برایم مهم است یک درخواست دقیقاً چه مسیری را طی می‌کند.",
+      "از سال ۱۳۹۶ در زمینه توسعه وب فعالیت می‌کنم و کارم را با پروژه‌هایی برای کسب‌وکارهای کوچک آغاز کردم. از آن زمان بیشتر با استارتاپ‌هایی در حوزه رزرو اقامتگاه، معاملات آنلاین، تجارت الکترونیک و آموزش همکاری کرده‌ام و اغلب مسئولیت بک‌اند و فرانت‌اند یک قابلیت را هم‌زمان بر عهده داشته‌ام.",
+      "بهترین عملکردم در سیستم‌هایی است که خطا در آن‌ها هزینه مستقیم دارد؛ مانند پرداخت، موجودی انبار و قیمت لحظه‌ای. در این بخش‌ها سازگاری داده‌ها و تست در اولویت قرار دارند. بیشتر محصولاتی که روی آن‌ها کار کرده‌ام کاربران فارسی‌زبان و انگلیسی‌زبان داشته‌اند؛ به همین دلیل پشتیبانی از راست‌به‌چپ را از ابتدا بخشی از طراحی می‌دانم، نه اصلاحی در پایان کار.",
+      "در حال حاضر کارشناسی ارشد شبکه‌های کامپیوتری را به پایان می‌رسانم؛ رشته‌ای که نگاه من را به تأخیر، پایداری و مسیری که یک درخواست از مرورگر تا پایگاه داده طی می‌کند شکل داده است.",
     ],
     portraitAlt: "امیرحسین فرخ‌مهر",
     education: "تحصیلات",
@@ -241,7 +266,7 @@ const fa: Dict = {
   contact: {
     eyebrow: "تماس",
     title: "*صحبت* کنیم.",
-    body: "دنبال یک همکاری تمام‌وقت یا دورکاری در بک‌اند، فرانت‌اند یا فول‌استک هستم. بهترین راه ارتباط با من ایمیل است.",
+    body: "برای همکاری تمام‌وقت یا دورکاری در نقش‌های بک‌اند، فرانت‌اند یا فول‌استک آماده‌ام. مطمئن‌ترین راه ارتباط با من ایمیل است.",
     overlap: "",
     copy: "کپی آدرس ایمیل",
     copied: "کپی شد",

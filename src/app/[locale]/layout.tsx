@@ -6,6 +6,7 @@ import { dir, isLocale, locales, SITE_URL, type Locale } from "@/i18n";
 import { t } from "@/content/site";
 import { resume } from "@/content/resume";
 import { initScript } from "@/lib/initScript";
+import { structuredData } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { LanguageTransition } from "@/components/chrome/LanguageTransition";
 
@@ -20,6 +21,17 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(SITE_URL),
     title: m.title,
     description: m.description,
+    keywords: m.keywords,
+    applicationName: "farrokhmehr.dev",
+    creator: resume.name.en,
+    publisher: resume.name.en,
+    category: "technology",
+    formatDetection: { telephone: false, email: false, address: false },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
     alternates: {
       canonical: `/${locale}/`,
       languages: { en: "/en/", fa: "/fa/", "x-default": "/en/" },
@@ -31,11 +43,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       description: m.description,
       siteName: "farrokhmehr.dev",
       locale: locale === "fa" ? "fa_IR" : "en_US",
+      alternateLocale: locale === "fa" ? ["en_US"] : ["fa_IR"],
       firstName: "Amirhossein",
       lastName: "Farrokhmehr",
-      images: [{ url: `/og-${locale}.png`, width: 1200, height: 630, alt: m.title }],
+      // Square portrait: social apps show it as the link's thumbnail.
+      images: [{ url: "/og-portrait.jpg", width: 800, height: 800, alt: resume.name[locale], type: "image/jpeg" }],
     },
-    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: [`/og-${locale}.png`] },
+    twitter: { card: "summary", title: m.title, description: m.description, images: ["/og-portrait.jpg"] },
     authors: [{ name: resume.name[locale], url: SITE_URL }],
     icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
   };
@@ -53,18 +67,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
 
-  const person = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: resume.name.en,
-    alternateName: resume.name.fa,
-    url: SITE_URL,
-    jobTitle: "Full-stack developer",
-    email: `mailto:${resume.contact.email}`,
-    address: { "@type": "PostalAddress", addressLocality: "Tehran", addressCountry: "IR" },
-    sameAs: [`https://${resume.contact.github}`, `https://www.${resume.contact.linkedin}`],
-    knowsAbout: ["Python", "Django", "Go", "React", "Next.js", "TypeScript", "PostgreSQL"],
-  };
 
   return (
     <html lang={locale} dir={dir(locale)} data-theme="dark" className={fontVariables} suppressHydrationWarning>
@@ -75,7 +77,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <LanguageTransition locale={locale} />
         <SmoothScroll>{children}</SmoothScroll>
         <div className="grain" aria-hidden="true" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale)) }} />
       </body>
     </html>
   );

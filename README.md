@@ -21,10 +21,11 @@ pnpm sync:resume    # writes src/content/resume.json and copies the PDFs to publ
 ```
 
 Website-only copy (hero, section titles, diagram labels, palette) lives in `src/content/site.ts`, in both
-languages. After changing the name, role or stack line, regenerate the link-preview images:
+languages. Link previews on social apps use the square portrait `public/og-portrait.jpg`; the
+home-screen icon is rendered with:
 
 ```bash
-pnpm og             # public/og-en.png, public/og-fa.png, public/apple-touch-icon.png (uses installed Chrome)
+pnpm og             # public/apple-touch-icon.png (uses installed Chrome)
 ```
 
 ## Build and host
