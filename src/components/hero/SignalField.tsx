@@ -25,7 +25,9 @@ function readColors() {
     const hex = c.fillStyle as string; // normalised to #rrggbb
     return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
   };
-  return { text: rgb("--text"), accent: rgb("--accent") };
+  // Dark strokes on paper read heavier than light strokes on near-black: lighter there.
+  const ink = document.documentElement.dataset.theme === "light" ? 0.75 : 1;
+  return { text: rgb("--text"), accent: rgb("--accent"), ink };
 }
 
 /**
@@ -63,7 +65,7 @@ export function SignalField({ className = "" }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const rand = mulberry32(1379);
-      const gap = w < 640 ? 64 : 72;
+      const gap = w < 640 ? 76 : 88;
       const cols = Math.ceil(w / gap) + 1;
       const rows = Math.ceil(h / gap) + 1;
       nodes = [];
@@ -76,7 +78,7 @@ export function SignalField({ className = "" }: { className?: string }) {
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const i = at(r, c);
-          for (const [dr, dc, p] of [[0, 1, 0.42], [1, 0, 0.42], [1, 1, 0.14], [1, -1, 0.14]] as const) {
+          for (const [dr, dc, p] of [[0, 1, 0.32], [1, 0, 0.32], [1, 1, 0.08], [1, -1, 0.08]] as const) {
             const j = at(r + dr, c + dc);
             if (j !== -1 && rand() < p) {
               nodes[i].links.push(j);
@@ -86,7 +88,7 @@ export function SignalField({ className = "" }: { className?: string }) {
         }
       }
       const linked = nodes.map((n, i) => (n.links.length ? i : -1)).filter((i) => i !== -1);
-      const count = Math.round((w * h) / 52000);
+      const count = Math.round((w * h) / 90000);
       packets = Array.from({ length: count }, () => {
         const from = linked[Math.floor(rand() * linked.length)];
         const to = nodes[from].links[Math.floor(rand() * nodes[from].links.length)];
@@ -113,7 +115,7 @@ export function SignalField({ className = "" }: { className?: string }) {
           const my = (a.y + b.y) / 2;
           const k = Math.max(0, 1 - Math.hypot(mx - pointer.x, my - pointer.y) / R);
           const c = mix(colors.text, colors.accent, k);
-          ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${0.07 + k * 0.38})`;
+          ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${(0.045 + k * 0.26) * colors.ink})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -126,9 +128,9 @@ export function SignalField({ className = "" }: { className?: string }) {
         if (!n.links.length) continue;
         const k = Math.max(0, 1 - Math.hypot(n.x - pointer.x, n.y - pointer.y) / R);
         const c = mix(colors.text, colors.accent, k);
-        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${0.22 + k * 0.6})`;
+        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${(0.14 + k * 0.45) * colors.ink})`;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, 1.25 + k * 1.25, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, 1.1 + k * 1.1, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -142,14 +144,14 @@ export function SignalField({ className = "" }: { className?: string }) {
         p.trail.push({ x, y });
         if (p.trail.length > 14) p.trail.shift();
         for (let i = 1; i < p.trail.length; i++) {
-          ctx.strokeStyle = `rgba(${ar},${ag},${ab},${(i / p.trail.length) * 0.55})`;
+          ctx.strokeStyle = `rgba(${ar},${ag},${ab},${(i / p.trail.length) * 0.4 * colors.ink})`;
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(p.trail[i - 1].x, p.trail[i - 1].y);
           ctx.lineTo(p.trail[i].x, p.trail[i].y);
           ctx.stroke();
         }
-        ctx.fillStyle = `rgba(${ar},${ag},${ab},0.95)`;
+        ctx.fillStyle = `rgba(${ar},${ag},${ab},${0.8 * colors.ink})`;
         ctx.beginPath();
         ctx.arc(x, y, 1.75, 0, Math.PI * 2);
         ctx.fill();
