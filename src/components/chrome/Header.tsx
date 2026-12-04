@@ -180,7 +180,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dict }) {
               aria-label={dict.ui.langSwitchLabel}
               className={`grid h-11 min-w-11 place-items-center rounded-full px-3 text-small font-medium text-text transition-colors duration-300 hover:bg-accent-soft hover:text-accent ${other === "fa" ? "font-fa" : "font-sans"}`}
             >
-              {other === "fa" ? "فا" : "EN"}
+              {other === "fa" ? "FA" : "EN"}
             </a>
             <ThemeToggle labels={{ toDark: dict.ui.themeToDark, toLight: dict.ui.themeToLight }} />
             <ResumeMenu
@@ -232,7 +232,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dict }) {
                   >
                     <Download width={16} height={16} className="shrink-0 text-accent" />
                     <span className="truncate">
-                      {dict.resumeMenu[v]} · {l === "en" ? "EN" : "فا"}
+                      {dict.resumeMenu[v]} · {l === "en" ? "EN" : locale === "fa" ? "فا" : "FA"}
                     </span>
                   </a>
                 )),

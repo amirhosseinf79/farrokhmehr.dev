@@ -96,7 +96,7 @@ export function ResumeMenu({
                 className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line-strong px-3 text-micro font-medium text-text transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-accent-ink"
               >
                 <Download width={14} height={14} />
-                {l === "en" ? "EN" : "فا"}
+                {l === "en" ? "EN" : locale === "fa" ? "فا" : "FA"}
               </a>
             ))}
           </div>
