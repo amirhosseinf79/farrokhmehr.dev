@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "farrokhmehr-dev",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    // /en and /en/ both resolve to en/index.html
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // The script runs only for the root, to choose a language; everything else is a static file.
+    "run_worker_first": ["/"]
+  },
+  "observability": { "enabled": true }
+
+  // Uncomment once farrokhmehr.dev is active on your Cloudflare account (DNS on Cloudflare):
+  // "routes": [
+  //   { "pattern": "farrokhmehr.dev", "custom_domain": true },
+  //   { "pattern": "www.farrokhmehr.dev", "custom_domain": true }
+  // ]
+}

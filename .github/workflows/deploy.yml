@@ -1,0 +1,51 @@
+# Every push to main: lint, build, and publish the static site to the `deploy` branch.
+# The server checks that branch every minute and switches to a new build when one
+# appears, so the server itself never builds anything and needs no access to Actions.
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+
+      # One commit, no history: the branch is a delivery slot, not an archive.
+      # site/ is the web root, server/ the nginx rules the server tests before using.
+      - name: Publish to the deploy branch
+        run: |
+          mkdir -p ../release/server
+          cp -r out ../release/site
+          cp deploy/site.conf ../release/server/site.conf
+          cd ../release
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build of ${GITHUB_SHA::12}" -m "From $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" deploy

@@ -1,0 +1,656 @@
+{
+  "contact": {
+    "phone": "+98 933 442 9096",
+    "email": "amirhosseinfarrokhmehr1379@gmail.com",
+    "github": "github.com/amirhosseinf79",
+    "linkedin": "linkedin.com/in/amirhosseinf79"
+  },
+  "name": {
+    "en": "Amirhossein Farrokhmehr",
+    "fa": "امیرحسین فرخ‌مهر"
+  },
+  "locales": {
+    "en": {
+      "location": "Tehran, Iran",
+      "education": [
+        {
+          "degree": "MSc, Computer Networks",
+          "school": "Islamic Azad University, Central Tehran Branch",
+          "date": "Oct 2024 – Jan 2027 (expected)"
+        },
+        {
+          "degree": "BSc, Software Engineering",
+          "school": "Islamic Azad University, Central Tehran Branch",
+          "date": "Oct 2018 – Dec 2023"
+        }
+      ],
+      "languages": "Persian (native) · English (professional working proficiency)",
+      "earlier": "Programming Instructor (Python, Django), Ostooreh, 2022–2023 · Django Developer Intern, Chetore, 2022 · Web Developer, Milad Language Institute, 2018",
+      "variants": {
+        "frontend": {
+          "title": "Frontend Developer",
+          "tagline": "React · Next.js · TypeScript",
+          "summary": "Frontend developer with 5+ years of web development experience, specialising in React, Next.js and TypeScript. I have built real-time trading interfaces, B2B dashboards and e-commerce storefronts, most of them bilingual (Persian/English, RTL/LTR). Hands-on Django and Go experience lets me agree API contracts with backend teams quickly and ship features end to end.",
+          "skills": [
+            {
+              "group": "Core",
+              "items": "TypeScript, JavaScript, React, Next.js (App Router, Server Components), Vite, HTML, CSS"
+            },
+            {
+              "group": "UI",
+              "items": "Tailwind CSS, shadcn/ui, Ant Design, Framer Motion, responsive and RTL/LTR layouts, PWA"
+            },
+            {
+              "group": "Data & state",
+              "items": "TanStack Query, Zustand, Redux Toolkit, React Hook Form + Zod, REST, WebSocket / Socket.IO, OpenAPI type generation"
+            },
+            {
+              "group": "Quality & tools",
+              "items": "Vitest, Testing Library, axe-core (WCAG), ESLint, SEO (structured data, sitemaps), Git, Docker"
+            },
+            {
+              "group": "Backend",
+              "items": "Django REST Framework, Go (Fiber), PostgreSQL"
+            }
+          ],
+          "experience": [
+            {
+              "title": "Backend Developer",
+              "company": "AdminVilla",
+              "type": "Freelance",
+              "date": "Mar 2025 – Present",
+              "scope": "Go service that syncs listings, calendars and prices across 7 short-term rental platforms."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Rokh",
+              "type": "Full-time",
+              "date": "Jun 2026 – Oct 2026",
+              "scope": "Web app, installable PWA and admin panel of a real-time prediction-market platform."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Vendora",
+              "type": "Freelance",
+              "date": "Oct 2025 – May 2026",
+              "scope": "Bilingual frontend of a B2B industrial-parts marketplace: public catalog and vendor dashboard."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Echtile",
+              "type": "Freelance",
+              "date": "Oct 2025 – Mar 2026",
+              "scope": "Multilingual product catalog and company website with 3D product views and maps."
+            },
+            {
+              "title": "Full Stack Developer",
+              "company": "AtticBV",
+              "type": "Freelance",
+              "date": "Sep 2025 – Feb 2026",
+              "scope": "Next.js storefront and Django API for a fashion store: accounts, cart, checkout, order history."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Goldsaz",
+              "type": "Freelance",
+              "date": "Jan 2025 – Mar 2025",
+              "scope": "Gold-trading web app: trading, wallet and account flows."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Karakhoobe / Dara",
+              "type": "Full-time",
+              "date": "Jan 2024 – Dec 2024",
+              "scope": "Next.js panels for employers, contractors and service operations."
+            }
+          ],
+          "projects": [
+            {
+              "name": "Rokh",
+              "what": "Real-time prediction-market platform: web app, mobile PWA and admin panel",
+              "stack": "React 19 · TypeScript · Vite · Tailwind CSS · TanStack Query · Socket.IO · Zustand · Lightweight Charts · ethers.js · Ant Design",
+              "bullets": [
+                "<b>Live market data:</b> order books and prices stream continuously. I built one shared socket manager with a hook per stream, and the price chart updates only its newest point instead of re-rendering.",
+                "<b>Two apps, one foundation:</b> the desktop app and the installable PWA share typed services, hooks and UI primitives, so each feature is written once. The admin panel uses Ant Design with Jalali dates.",
+                "<b>Wallets and languages:</b> integrated EVM wallets (EIP-6963, ERC-20, signed orders) and Persian/English built on CSS logical properties, so RTL mirrors without duplicate styles."
+              ]
+            },
+            {
+              "name": "Vendora",
+              "what": "B2B industrial-parts marketplace: public catalog and vendor dashboard",
+              "stack": "Next.js 15 · TypeScript · TanStack Query · Zustand · React Hook Form · Zod · next-intl · shadcn/ui",
+              "bullets": [
+                "<b>Keeping a large app maintainable:</b> 400+ source files covering purchase requests, offers, catalog, wallet, tickets and team members. Enforced strict layers: UI → domain hooks → typed services → one Axios client with auth and error interceptors.",
+                "<b>Access and input:</b> bitwise permission levels decide which actions each team member sees; Persian/Arabic digits are normalised in every input so forms and search work on any keyboard."
+              ]
+            },
+            {
+              "name": "Rona",
+              "what": "Cosmetics e-commerce platform (full stack): storefront, admin and API",
+              "stack": "Next.js 16 · TypeScript · Server Components · TanStack Query · Vitest · axe-core · Django REST",
+              "bullets": [
+                "<b>Fast, indexable product pages:</b> catalog pages render as Server Components, reads shared by metadata and page are cached per request, and schema.org data is generated for search engines.",
+                "<b>Safe releases:</b> an automated accessibility gate (axe-core on production HTML) and API-contract checks run before release; pure modules are tested with Vitest. I also built the Django backend."
+              ]
+            },
+            {
+              "name": "Reelvo",
+              "what": "Live social movie and TV tracking app (full stack)",
+              "link": "reelvo.ir",
+              "stack": "Next.js 16 · TypeScript · TanStack Query · Zustand · React Hook Form · Zod · Recharts · PWA · Django REST",
+              "bullets": [
+                "Built discovery, watchlists, release calendar, community, notifications and viewing statistics as an installable PWA with an in-app update prompt. I also designed the Django API, so the screens shaped the endpoints from the start."
+              ]
+            },
+            {
+              "name": "Goldsaz",
+              "what": "Gold-trading web app",
+              "stack": "Next.js 15 · TypeScript · TanStack Query · React Hook Form · Zod · Recharts · Docker",
+              "bullets": [
+                "Built buying, selling and exchanging gold, deposits, withdrawals, physical delivery and reports, with OTP login. <b>Money-safe forms:</b> every financial form is validated with Zod before it reaches the API; Husky and lint-staged block failing code at commit."
+              ]
+            },
+            {
+              "name": "Jahesh",
+              "what": "Online store",
+              "stack": "Next.js 16 · TypeScript · TanStack Query · ky · openapi-typescript",
+              "bullets": [
+                "<b>API drift:</b> backend changes used to break pages silently. All payload types are now generated from the backend's OpenAPI spec, so a contract change fails at compile time; server-only modules keep secrets out of the browser bundle."
+              ]
+            },
+            {
+              "name": "Echtile",
+              "what": "Tile manufacturer's catalog and company website in 5 languages",
+              "stack": "Next.js 16 · TypeScript · next-intl · Three.js (React Three Fiber) · Leaflet · Zod",
+              "bullets": [
+                "Product catalog in Persian, English, Arabic, French and Russian, with RTL and LTR layouts from one codebase; interactive 3D tile previews and a map of sales agencies."
+              ]
+            },
+            {
+              "name": "Comix",
+              "what": "Comic and manga content platform",
+              "stack": "Next.js 15 · TypeScript · TanStack Query · next-sitemap · Go",
+              "bullets": [
+                "SEO-focused content site with an online reader, generated sitemaps and per-page metadata. Its content is collected by a Go scraper I wrote (headless browser, background jobs, webhooks)."
+              ]
+            }
+          ]
+        },
+        "backend": {
+          "title": "Backend Developer",
+          "tagline": "Python / Django · Go",
+          "summary": "Backend developer with 5+ years of web development experience in Python/Django and Go. I build APIs and services where correctness matters: payments and in-app currency, third-party integrations and background processing. I work with layered architecture, PostgreSQL, Redis and message queues, and write tests for critical paths. React/Next.js experience helps me design APIs that frontend teams find easy to use.",
+          "skills": [
+            {
+              "group": "Languages & frameworks",
+              "items": "Python, Django, Django REST Framework, Go, Fiber, FastAPI"
+            },
+            {
+              "group": "Data & messaging",
+              "items": "PostgreSQL, Redis, Celery, RabbitMQ, Asynq, GORM, WebSocket"
+            },
+            {
+              "group": "Architecture & APIs",
+              "items": "REST, OpenAPI, API versioning, layered / clean architecture, transactional outbox, idempotency, OAuth 2.0, JWT, OTP"
+            },
+            {
+              "group": "Delivery",
+              "items": "Docker, Docker Compose, Nginx, GitHub Actions, Linux, Git, pytest, Go testing"
+            },
+            {
+              "group": "AI & other",
+              "items": "LangChain, LLM APIs (Gemini, OpenRouter), OCR with OpenCV · Frontend: React, Next.js, TypeScript"
+            }
+          ],
+          "experience": [
+            {
+              "title": "Backend Developer",
+              "company": "AdminVilla",
+              "type": "Freelance",
+              "date": "Mar 2025 – Present",
+              "scope": "Go channel-manager service connecting 7 short-term rental platforms (RentHub, below)."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Rokh",
+              "type": "Full-time",
+              "date": "Jun 2026 – Oct 2026",
+              "scope": "Real-time trading interface built on the platform's REST and WebSocket APIs."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Vendora",
+              "type": "Freelance",
+              "date": "Oct 2025 – May 2026",
+              "scope": "B2B marketplace frontend: typed API layer and permission model over the backend's REST API."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Echtile",
+              "type": "Freelance",
+              "date": "Oct 2025 – Mar 2026",
+              "scope": "Multilingual product catalog and company website."
+            },
+            {
+              "title": "Full Stack Developer",
+              "company": "AtticBV",
+              "type": "Freelance",
+              "date": "Sep 2025 – Feb 2026",
+              "scope": "Django API and Next.js storefront for a fashion store: accounts, cart, checkout, order history."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Goldsaz",
+              "type": "Freelance",
+              "date": "Jan 2025 – Mar 2025",
+              "scope": "Gold-trading web app: trading, wallet and account flows."
+            },
+            {
+              "title": "Frontend Developer",
+              "company": "Karakhoobe / Dara",
+              "type": "Full-time",
+              "date": "Jan 2024 – Dec 2024",
+              "scope": "Next.js panels for employers, contractors and service operations."
+            }
+          ],
+          "projects": [
+            {
+              "name": "RentHub",
+              "what": "Channel manager for short-term rentals (AdminVilla)",
+              "stack": "Go · Fiber · GORM · PostgreSQL · Redis · Asynq · go-rod · OAuth 2.0 · OpenAPI",
+              "bullets": [
+                "<b>7 platforms, 7 different APIs:</b> Jabama, Otaghak, Homsa, Jajiga, Mihmansho, Shab and Snapp each authenticate differently (OTP, signed requests, OAuth 2.0), and some have no usable API. I defined one service interface with an adapter per platform, using a headless browser where no API exists, so the rest of the system never depends on a specific site.",
+                "<b>Slow, unreliable bulk updates:</b> calendar, price and discount changes run in Asynq workers with concurrent requests and retries; each task carries its API version.",
+                "<b>Changing without breaking clients:</b> versioned the API up to v3 (Jajiga moved to its official PMS API over OAuth 2.0) while v1 and v2 kept working; clean architecture, OpenAPI docs and tests on critical paths."
+              ]
+            },
+            {
+              "name": "ADA",
+              "what": "Gamified language-learning platform",
+              "stack": "Django · DRF · Go · PostgreSQL · Redis · Celery · WebSocket · pytest · Docker",
+              "bullets": [
+                "<b>In-app currency that cannot double-spend:</b> separated XP from spendable credits and recorded every change in a ledger, using atomic transactions and row locks; subscription limits are enforced on the server.",
+                "<b>Real-time without overloading Django:</b> live features run in a Go service that talks to Django through signed internal APIs and read-only database access; slow AI requests go to Celery workers.",
+                "Business rules kept out of HTTP views; 390+ test files cover accounts, learning, games and social features; CI/CD with GitHub Actions."
+              ]
+            },
+            {
+              "name": "Rona",
+              "what": "Cosmetics e-commerce backend (full stack)",
+              "stack": "Django · DRF · PostgreSQL · Celery · RabbitMQ · Redis · Docker · Next.js",
+              "bullets": [
+                "<b>No overselling, no double charging:</b> checkout reserves stock before payment, orders keep immutable financial records, and payment callbacks are idempotent, with reconciliation, late-payment review and refunds.",
+                "<b>Side effects that survive crashes:</b> SMS and notifications are written to a transactional outbox inside the same database transaction and delivered through RabbitMQ-backed Celery, with dead-letter queues and monitoring.",
+                "Module boundaries enforced by import-linter contracts; 130 test files; release scripts with pinned versions, API-compatibility checks, rollback, backup and restore."
+              ]
+            },
+            {
+              "name": "Reelvo",
+              "what": "Live social movie and TV tracking platform (full stack)",
+              "link": "reelvo.ir",
+              "stack": "Django 5 · DRF · SimpleJWT · PostgreSQL · Redis · Celery Beat · TMDB · Docker",
+              "bullets": [
+                "Layered architecture per bounded context (API → application → domain ← infrastructure). TMDB sits behind a swappable provider interface with Redis caching, and catalog syncs run on Celery Beat. Users can import their full TV Time history, and the app gives personalised recommendations. 80+ test files; I also built the Next.js frontend."
+              ]
+            },
+            {
+              "name": "Persian Receipt OCR",
+              "what": "Receipt image → structured JSON service",
+              "link": "github.com/amirhosseinf79/LLM-receipt-vision",
+              "stack": "Django · Celery · OpenCV · Gemini / OpenRouter · Webhooks · Docker",
+              "bullets": [
+                "<b>Unreliable OCR and AI providers:</b> OpenCV preprocessing and swappable OCR/LLM engines; Persian digits, dates and amounts are normalised. Results go out through signed webhooks with SSRF protection and independent retries."
+              ]
+            },
+            {
+              "name": "LangChain Provider",
+              "what": "Multi-model LLM service API",
+              "stack": "Django · DRF · LangChain · Celery · vector store",
+              "bullets": [
+                "LLM API with document ingestion for retrieval (RAG), conversation threads and per-model usage pricing; long document processing runs in Celery."
+              ]
+            },
+            {
+              "name": "Trader Bot",
+              "what": "Crypto market analysis and paper-signal service",
+              "stack": "Python · FastAPI · WebSocket · APScheduler · pandas · ccxt · SQLite · Next.js",
+              "bullets": [
+                "Scheduled pipeline (market data → indicators → 4 strategies → risk plan → vetoes) that records a full trace of every decision and tracks each signal's real outcome; FastAPI + WebSocket feed a live Next.js dashboard and Telegram alerts."
+              ]
+            },
+            {
+              "name": "Open source (Go)",
+              "what": "OTP authentication service and web scraper",
+              "link": "github.com/amirhosseinf79/user_registration · github.com/amirhosseinf79/comic_scrapper",
+              "stack": "Go · Fiber · PostgreSQL · Redis · JWT · go-rod · Swagger",
+              "bullets": [
+                "Phone-OTP login with JWT, Redis-backed rate limiting, user-management API and unit tests; a headless-browser scraper with background jobs, status reporting and webhooks."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fa": {
+      "location": "تهران، ایران",
+      "education": [
+        {
+          "degree": "کارشناسی ارشد شبکه‌های کامپیوتری",
+          "school": "دانشگاه آزاد اسلامی، واحد تهران مرکز",
+          "date": "مهر ۱۴۰۳ تا دی ۱۴۰۵ (در حال تحصیل)"
+        },
+        {
+          "degree": "کارشناسی مهندسی کامپیوتر، نرم‌افزار",
+          "school": "دانشگاه آزاد اسلامی، واحد تهران مرکز",
+          "date": "مهر ۱۳۹۷ تا آذر ۱۴۰۲"
+        }
+      ],
+      "languages": "فارسی (زبان مادری) · انگلیسی (تسلط حرفه‌ای در محیط کار)",
+      "earlier": "مدرس برنامه‌نویسی Python و Django، اسطوره، ۱۴۰۱ تا ۱۴۰۲ · کارآموز توسعه Django، چطوره، ۱۴۰۱ · توسعه‌دهنده وب، آموزشگاه زبان میلاد، ۱۳۹۶ تا ۱۳۹۷",
+      "variants": {
+        "frontend": {
+          "title": "توسعه‌دهنده فرانت‌اند",
+          "tagline": "React · Next.js · TypeScript",
+          "summary": "توسعه‌دهنده فرانت‌اند با بیش از پنج سال تجربه توسعه وب و تخصص در React، Next.js و TypeScript. رابط‌های معاملاتی بلادرنگ، داشبوردهای B2B و فروشگاه‌های اینترنتی ساخته‌ام که بیشترشان دوزبانه (فارسی و انگلیسی، راست‌به‌چپ و چپ‌به‌راست) بوده‌اند. تجربه عملی با Django و Go کمک می‌کند قرارداد API را سریع با تیم بک‌اند هماهنگ کنم و قابلیت‌ها را از ابتدا تا انتها تحویل دهم.",
+          "skills": [
+            {
+              "group": "هسته",
+              "items": "TypeScript، JavaScript، React، Next.js (App Router، Server Components)، Vite، HTML، CSS"
+            },
+            {
+              "group": "رابط کاربری",
+              "items": "Tailwind CSS، shadcn/ui، Ant Design، Framer Motion، طراحی واکنش‌گرا و RTL/LTR، PWA"
+            },
+            {
+              "group": "داده و وضعیت",
+              "items": "TanStack Query، Zustand، Redux Toolkit، React Hook Form + Zod، REST، WebSocket / Socket.IO، تولید تایپ از OpenAPI"
+            },
+            {
+              "group": "کیفیت و ابزار",
+              "items": "Vitest، Testing Library، axe-core (WCAG)، ESLint، سئو (داده ساخت‌یافته، سایت‌مپ)، Git، Docker"
+            },
+            {
+              "group": "بک‌اند",
+              "items": "Django REST Framework، Go (Fiber)، PostgreSQL"
+            }
+          ],
+          "experience": [
+            {
+              "title": "توسعه‌دهنده بک‌اند",
+              "company": "ادمین‌ویلا",
+              "type": "فریلنس",
+              "date": "اسفند ۱۴۰۳ تا اکنون",
+              "scope": "سرویس Go برای هماهنگ‌سازی اقامتگاه‌ها، تقویم و قیمت در ۷ سامانه اجاره کوتاه‌مدت."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "رُخ",
+              "type": "تمام‌وقت",
+              "date": "خرداد ۱۴۰۵ تا مهر ۱۴۰۵",
+              "scope": "وب‌اپ، نسخه PWA و پنل مدیریت یک پلتفرم بازار پیش‌بینی بلادرنگ."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "وندورا",
+              "type": "فریلنس",
+              "date": "مهر ۱۴۰۴ تا خرداد ۱۴۰۵",
+              "scope": "فرانت‌اند دوزبانه بازار B2B قطعات صنعتی: کاتالوگ عمومی و داشبورد تأمین‌کنندگان."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "Echtile",
+              "type": "فریلنس",
+              "date": "مهر ۱۴۰۴ تا اسفند ۱۴۰۴",
+              "scope": "کاتالوگ محصول و وب‌سایت شرکتی چندزبانه، با نمایش سه‌بعدی محصول و نقشه."
+            },
+            {
+              "title": "توسعه‌دهنده فول‌استک",
+              "company": "AtticBV",
+              "type": "فریلنس",
+              "date": "شهریور ۱۴۰۴ تا بهمن ۱۴۰۴",
+              "scope": "فروشگاه Next.js و API جنگو برای فروشگاه پوشاک: حساب کاربری، سبد خرید، تسویه و تاریخچه سفارش."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "گلدساز",
+              "type": "فریلنس",
+              "date": "دی ۱۴۰۳ تا اسفند ۱۴۰۳",
+              "scope": "وب‌اپ معاملات طلا: معامله، کیف پول و حساب کاربری."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "کاراخوبه / دارا",
+              "type": "تمام‌وقت",
+              "date": "دی ۱۴۰۲ تا آذر ۱۴۰۳",
+              "scope": "پنل‌های Next.js برای کارفرما، پیمانکار و مدیریت خدمات."
+            }
+          ],
+          "projects": [
+            {
+              "name": "رُخ",
+              "what": "پلتفرم بازار پیش‌بینی بلادرنگ: وب‌اپ، PWA موبایل و پنل مدیریت",
+              "stack": "React 19 · TypeScript · Vite · Tailwind CSS · TanStack Query · Socket.IO · Zustand · Lightweight Charts · ethers.js · Ant Design",
+              "bullets": [
+                "<b>داده زنده بازار:</b> دفتر سفارش و قیمت‌ها پیوسته به‌روز می‌شوند. یک مدیر سوکت مشترک با یک هوک برای هر جریان داده ساختم و نمودار قیمت فقط آخرین نقطه را به‌روز می‌کند، نه کل نمودار را.",
+                "<b>دو اپ، یک پایه:</b> نسخه دسکتاپ و PWA سرویس‌های تایپ‌شده، هوک‌ها و کامپوننت‌های پایه مشترک دارند تا هر قابلیت یک بار نوشته شود. پنل مدیریت با Ant Design و تاریخ شمسی ساخته شد.",
+                "<b>کیف پول و دوزبانگی:</b> اتصال کیف پول‌های EVM با پشتیبانی EIP-6963 و ERC-20 و امضای سفارش و پشتیبانی فارسی/انگلیسی با CSS Logical Properties، تا چیدمان راست‌به‌چپ بدون استایل تکراری برعکس شود."
+              ]
+            },
+            {
+              "name": "وندورا",
+              "what": "بازار B2B قطعات صنعتی: کاتالوگ عمومی و داشبورد تأمین‌کنندگان",
+              "stack": "Next.js 15 · TypeScript · TanStack Query · Zustand · React Hook Form · Zod · next-intl · shadcn/ui",
+              "bullets": [
+                "<b>نگه‌داشت‌پذیری یک اپ بزرگ:</b> بیش از ۴۰۰ فایل سورس شامل درخواست خرید، پیشنهاد فروش، کاتالوگ، کیف پول، تیکت و اعضای تیم. لایه‌بندی سخت‌گیرانه پیاده کردم: UI ← هوک‌های دامنه ← سرویس‌های تایپ‌شده ← یک کلاینت Axios با interceptor برای احراز هویت و خطا.",
+                "<b>دسترسی و ورودی:</b> سطح دسترسی بیتی تعیین می‌کند هر عضو تیم چه عملیاتی ببیند؛ ارقام فارسی و عربی در همه ورودی‌ها یکسان‌سازی می‌شوند تا فرم و جست‌وجو با هر صفحه‌کلیدی درست کار کند."
+              ]
+            },
+            {
+              "name": "رونا",
+              "what": "فروشگاه اینترنتی آرایشی (فول‌استک): فروشگاه، پنل مدیریت و API",
+              "stack": "Next.js 16 · TypeScript · Server Components · TanStack Query · Vitest · axe-core · Django REST",
+              "bullets": [
+                "<b>صفحات محصول سریع و قابل ایندکس:</b> صفحات کاتالوگ با Server Components رندر می‌شوند، داده مشترک بین metadata و صفحه در هر درخواست کش می‌شود و داده schema.org برای موتورهای جست‌وجو تولید می‌شود.",
+                "<b>انتشار امن:</b> پیش از هر انتشار، بررسی خودکار دسترس‌پذیری (اجرای axe-core روی HTML نسخه production) و بررسی قرارداد API اجرا می‌شود و ماژول‌های منطقی با Vitest تست شده‌اند. بک‌اند جنگو را هم خودم ساختم."
+              ]
+            },
+            {
+              "name": "Reelvo",
+              "what": "اپ اجتماعی پیگیری فیلم و سریال، منتشرشده (فول‌استک)",
+              "link": "reelvo.ir",
+              "stack": "Next.js 16 · TypeScript · TanStack Query · Zustand · React Hook Form · Zod · Recharts · PWA · Django REST",
+              "bullets": [
+                "بخش‌های کشف محتوا، فهرست تماشا، تقویم انتشار، جامعه کاربری، اعلان‌ها و آمار تماشا را به‌صورت PWA قابل نصب با اعلان به‌روزرسانی درون‌برنامه ساختم. API جنگو را هم خودم طراحی کردم تا endpointها از ابتدا با نیاز صفحات هماهنگ باشند."
+              ]
+            },
+            {
+              "name": "گلدساز",
+              "what": "وب‌اپ معاملات طلا",
+              "stack": "Next.js 15 · TypeScript · TanStack Query · React Hook Form · Zod · Recharts · Docker",
+              "bullets": [
+                "خرید، فروش و تبدیل طلا، واریز و برداشت، تحویل فیزیکی و گزارش‌ها را با ورود OTP ساختم. <b>فرم‌های مالی مطمئن:</b> هر فرم مالی پیش از رسیدن به API با Zod اعتبارسنجی می‌شود و Husky و lint-staged جلوی کامیت کد معیوب را می‌گیرند."
+              ]
+            },
+            {
+              "name": "جهش",
+              "what": "فروشگاه اینترنتی",
+              "stack": "Next.js 16 · TypeScript · TanStack Query · ky · openapi-typescript",
+              "bullets": [
+                "<b>ناهمخوانی API:</b> تغییرات بک‌اند بی‌صدا صفحات را خراب می‌کرد. همه تایپ‌های داده از OpenAPI بک‌اند تولید می‌شوند تا هر تغییر قرارداد هنگام کامپایل خطا بدهد؛ ماژول‌های server-only هم اطلاعات محرمانه را از باندل مرورگر دور نگه می‌دارند."
+              ]
+            },
+            {
+              "name": "Echtile",
+              "what": "کاتالوگ و وب‌سایت شرکتی تولیدکننده کاشی به ۵ زبان",
+              "stack": "Next.js 16 · TypeScript · next-intl · Three.js (React Three Fiber) · Leaflet · Zod",
+              "bullets": [
+                "کاتالوگ محصول به فارسی، انگلیسی، عربی، فرانسوی و روسی با چیدمان راست‌به‌چپ و چپ‌به‌راست از یک کدبیس؛ پیش‌نمایش سه‌بعدی تعاملی کاشی و نقشه نمایندگی‌های فروش."
+              ]
+            },
+            {
+              "name": "Comix",
+              "what": "پلتفرم محتوای کمیک و مانگا",
+              "stack": "Next.js 15 · TypeScript · TanStack Query · next-sitemap · Go",
+              "bullets": [
+                "سایت محتوایی سئومحور با کتاب‌خوان آنلاین، سایت‌مپ خودکار و metadata برای هر صفحه. محتوای آن را یک Scraper با Go که خودم نوشتم جمع‌آوری می‌کند (مرورگر headless، کارهای پس‌زمینه، Webhook)."
+              ]
+            }
+          ]
+        },
+        "backend": {
+          "title": "توسعه‌دهنده بک‌اند",
+          "tagline": "Python / Django · Go",
+          "summary": "توسعه‌دهنده بک‌اند با بیش از پنج سال تجربه توسعه وب با Python/Django و Go. API و سرویس‌هایی می‌سازم که درستی در آن‌ها حیاتی است: پرداخت و اعتبار درون‌برنامه‌ای، یکپارچه‌سازی با سرویس‌های بیرونی و پردازش پس‌زمینه. با معماری لایه‌ای، PostgreSQL، Redis و صف پیام کار می‌کنم و برای مسیرهای حساس تست می‌نویسم. تجربه React/Next.js کمک می‌کند APIهایی طراحی کنم که استفاده از آن‌ها برای تیم فرانت ساده باشد.",
+          "skills": [
+            {
+              "group": "زبان و فریم‌ورک",
+              "items": "Python، Django، Django REST Framework، Go، Fiber، FastAPI"
+            },
+            {
+              "group": "داده و پیام‌رسانی",
+              "items": "PostgreSQL، Redis، Celery، RabbitMQ، Asynq، GORM، WebSocket"
+            },
+            {
+              "group": "معماری و API",
+              "items": "REST، OpenAPI، نسخه‌بندی API، معماری لایه‌ای / Clean، Transactional Outbox، Idempotency، OAuth 2.0، JWT، OTP"
+            },
+            {
+              "group": "استقرار",
+              "items": "Docker، Docker Compose، Nginx، GitHub Actions، Linux، Git، pytest، تست در Go"
+            },
+            {
+              "group": "هوش مصنوعی و سایر",
+              "items": "LangChain، APIهای LLM (Gemini، OpenRouter)، OCR با OpenCV · فرانت‌اند: React، Next.js، TypeScript"
+            }
+          ],
+          "experience": [
+            {
+              "title": "توسعه‌دهنده بک‌اند",
+              "company": "ادمین‌ویلا",
+              "type": "فریلنس",
+              "date": "اسفند ۱۴۰۳ تا اکنون",
+              "scope": "سرویس Go مدیریت کانال برای اتصال ۷ سامانه اجاره کوتاه‌مدت (پروژه RentHub)."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "رُخ",
+              "type": "تمام‌وقت",
+              "date": "خرداد ۱۴۰۵ تا مهر ۱۴۰۵",
+              "scope": "رابط معاملاتی بلادرنگ متصل به APIهای REST و WebSocket پلتفرم."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "وندورا",
+              "type": "فریلنس",
+              "date": "مهر ۱۴۰۴ تا خرداد ۱۴۰۵",
+              "scope": "فرانت‌اند بازار B2B: لایه API تایپ‌شده و مدل دسترسی روی REST API بک‌اند."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "Echtile",
+              "type": "فریلنس",
+              "date": "مهر ۱۴۰۴ تا اسفند ۱۴۰۴",
+              "scope": "کاتالوگ محصول و وب‌سایت شرکتی چندزبانه."
+            },
+            {
+              "title": "توسعه‌دهنده فول‌استک",
+              "company": "AtticBV",
+              "type": "فریلنس",
+              "date": "شهریور ۱۴۰۴ تا بهمن ۱۴۰۴",
+              "scope": "API جنگو و فروشگاه Next.js برای فروشگاه پوشاک: حساب کاربری، سبد خرید، تسویه و تاریخچه سفارش."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "گلدساز",
+              "type": "فریلنس",
+              "date": "دی ۱۴۰۳ تا اسفند ۱۴۰۳",
+              "scope": "وب‌اپ معاملات طلا: معامله، کیف پول و حساب کاربری."
+            },
+            {
+              "title": "توسعه‌دهنده فرانت‌اند",
+              "company": "کاراخوبه / دارا",
+              "type": "تمام‌وقت",
+              "date": "دی ۱۴۰۲ تا آذر ۱۴۰۳",
+              "scope": "پنل‌های Next.js برای کارفرما، پیمانکار و مدیریت خدمات."
+            }
+          ],
+          "projects": [
+            {
+              "name": "RentHub",
+              "what": "سامانه مدیریت کانال اجاره کوتاه‌مدت (ادمین‌ویلا)",
+              "stack": "Go · Fiber · GORM · PostgreSQL · Redis · Asynq · go-rod · OAuth 2.0 · OpenAPI",
+              "bullets": [
+                "<b>۷ سامانه، ۷ API متفاوت:</b> جاباما، اتاقک، هومسا، جاجیگا، مهمانشو، شب و اسنپ هرکدام احراز هویت متفاوتی دارند (با OTP، امضای درخواست یا OAuth 2.0) و برخی API قابل استفاده ندارند. یک interface مشترک با یک adapter برای هر سامانه تعریف کردم و جایی که API نبود از مرورگر headless استفاده کردم؛ بقیه سیستم به هیچ سایت خاصی وابسته نیست.",
+                "<b>به‌روزرسانی‌های انبوه کند و ناپایدار:</b> تغییرات تقویم، قیمت و تخفیف در workerهای Asynq با درخواست هم‌زمان و تلاش مجدد اجرا می‌شوند و هر task نسخه API خودش را همراه دارد.",
+                "<b>تغییر بدون شکستن کلاینت‌ها:</b> API را تا نسخه ۳ نسخه‌بندی کردم (انتقال جاجیگا به API رسمی PMS با OAuth 2.0) در حالی که نسخه ۱ و ۲ کار می‌کردند؛ معماری Clean، مستندات OpenAPI و تست برای مسیرهای حساس."
+              ]
+            },
+            {
+              "name": "ADA",
+              "what": "پلتفرم بازی‌محور یادگیری زبان",
+              "stack": "Django · DRF · Go · PostgreSQL · Redis · Celery · WebSocket · pytest · Docker",
+              "bullets": [
+                "<b>اعتبار درون‌برنامه‌ای بدون خرج دوباره:</b> امتیاز XP را از اعتبار قابل خرج جدا کردم و هر تغییر را در دفتر تراکنش با تراکنش اتمیک و قفل رکورد ثبت کردم؛ محدودیت‌های اشتراک در سرور اعمال می‌شوند.",
+                "<b>بلادرنگ بدون فشار روی Django:</b> قابلیت‌های زنده در سرویس Go اجرا می‌شوند که از طریق API داخلی امضاشده و دسترسی فقط‌خواندنی به دیتابیس با Django ارتباط دارد؛ درخواست‌های کند هوش مصنوعی به workerهای Celery می‌روند.",
+                "منطق کسب‌وکار از viewهای HTTP جداست؛ بیش از ۳۹۰ فایل تست حساب کاربری، آموزش، بازی و بخش اجتماعی را پوشش می‌دهند؛ CI/CD با GitHub Actions."
+              ]
+            },
+            {
+              "name": "رونا",
+              "what": "بک‌اند فروشگاه اینترنتی آرایشی (فول‌استک)",
+              "stack": "Django · DRF · PostgreSQL · Celery · RabbitMQ · Redis · Docker · Next.js",
+              "bullets": [
+                "<b>نه فروش بیش از موجودی، نه پرداخت دوباره:</b> تسویه پیش از پرداخت موجودی را رزرو می‌کند، سفارش‌ها سوابق مالی تغییرناپذیر دارند و callbackهای پرداخت idempotent هستند، همراه با تطبیق، بررسی پرداخت دیرهنگام و بازپرداخت.",
+                "<b>رویدادهایی که با خرابی از دست نمی‌روند:</b> پیامک و اعلان‌ها در همان تراکنش دیتابیس در Transactional Outbox ثبت و با Celery روی RabbitMQ ارسال می‌شوند، با صف dead-letter و پایش صف.",
+                "مرز ماژول‌ها با قراردادهای import-linter کنترل می‌شود؛ ۱۳۰ فایل تست؛ اسکریپت‌های انتشار با نسخه‌های ثابت، بررسی سازگاری API، بازگشت نسخه، پشتیبان‌گیری و بازیابی."
+              ]
+            },
+            {
+              "name": "Reelvo",
+              "what": "بک‌اند اپ اجتماعی پیگیری فیلم و سریال، منتشرشده (فول‌استک)",
+              "link": "reelvo.ir",
+              "stack": "Django 5 · DRF · SimpleJWT · PostgreSQL · Redis · Celery Beat · TMDB · Docker",
+              "bullets": [
+                "معماری لایه‌ای برای هر bounded context (<bdi dir='ltr'>API → application → domain ← infrastructure</bdi>). TMDB پشت یک interface قابل تعویض با کش Redis قرار دارد و همگام‌سازی کاتالوگ با Celery Beat زمان‌بندی می‌شود. کاربران می‌توانند کل سابقه TV Time خود را وارد کنند و پیشنهاد شخصی‌سازی‌شده بگیرند. بیش از ۸۰ فایل تست؛ فرانت Next.js را هم خودم ساختم."
+              ]
+            },
+            {
+              "name": "Persian Receipt OCR",
+              "what": "تبدیل تصویر رسید فارسی به JSON ساخت‌یافته",
+              "link": "github.com/amirhosseinf79/LLM-receipt-vision",
+              "stack": "Django · Celery · OpenCV · Gemini / OpenRouter · Webhooks · Docker",
+              "bullets": [
+                "<b>OCR و سرویس‌های هوش مصنوعی ناپایدار:</b> پیش‌پردازش با OpenCV و موتورهای OCR/LLM قابل تعویض؛ ارقام، تاریخ و مبلغ فارسی یکسان‌سازی می‌شوند. نتیجه با Webhook امضاشده، محافظت در برابر SSRF و تلاش مجدد مستقل ارسال می‌شود."
+              ]
+            },
+            {
+              "name": "LangChain Provider",
+              "what": "سرویس API برای مدل‌های زبانی (LLM)",
+              "stack": "Django · DRF · LangChain · Celery · vector store",
+              "bullets": [
+                "API مدل‌های زبانی با دریافت اسناد برای بازیابی (RAG)، رشته‌های گفت‌وگو و قیمت‌گذاری مصرف بر اساس مدل؛ پردازش اسناد طولانی در Celery اجرا می‌شود."
+              ]
+            },
+            {
+              "name": "Trader Bot",
+              "what": "سرویس تحلیل بازار رمزارز و سیگنال آزمایشی",
+              "stack": "Python · FastAPI · WebSocket · APScheduler · pandas · ccxt · SQLite · Next.js",
+              "bullets": [
+                "خط پردازش زمان‌بندی‌شده (داده بازار ← اندیکاتورها ← ۴ استراتژی ← مدیریت ریسک ← فیلترهای رد) که مسیر کامل هر تصمیم را ثبت و نتیجه واقعی هر سیگنال را پیگیری می‌کند؛ FastAPI و WebSocket داشبورد زنده Next.js و اعلان تلگرام را تغذیه می‌کنند."
+              ]
+            },
+            {
+              "name": "متن‌باز (Go)",
+              "what": "سرویس احراز هویت OTP و Scraper وب",
+              "link": "github.com/amirhosseinf79/user_registration · github.com/amirhosseinf79/comic_scrapper",
+              "stack": "Go · Fiber · PostgreSQL · Redis · JWT · go-rod · Swagger",
+              "bullets": [
+                "ورود با OTP موبایل، JWT، محدودسازی نرخ درخواست با Redis، API مدیریت کاربران و تست واحد؛ و یک Scraper مبتنی بر مرورگر headless با کارهای پس‌زمینه، گزارش وضعیت و Webhook."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
