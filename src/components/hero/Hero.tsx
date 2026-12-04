@@ -83,8 +83,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
   // transition on the same transform fight, leaving buttons misaligned).
   return (
     <section ref={root} id="top" className="relative isolate flex min-h-[100svh] flex-col overflow-clip pt-16 md:pt-20">
-      {/* The network is strongest away from the name: right in English, left in Persian. */}
-      <div data-field className="absolute inset-0 -z-10 [mask-image:radial-gradient(120%_90%_at_70%_35%,#000_30%,transparent_80%)] rtl:[mask-image:radial-gradient(120%_90%_at_30%_35%,#000_30%,transparent_80%)]">
+      <div data-field className="absolute inset-0 -z-10 [mask-image:radial-gradient(120%_90%_at_70%_35%,#000_30%,transparent_80%)]">
         <div data-field-dim className="size-full">
           <SignalField className="size-full" />
         </div>
