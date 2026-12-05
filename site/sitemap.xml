@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://farrokhmehr.dev/en/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://farrokhmehr.dev/en/" />
+<xhtml:link rel="alternate" hreflang="fa" href="https://farrokhmehr.dev/fa/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://farrokhmehr.dev/en/" />
+<image:image>
+<image:loc>https://farrokhmehr.dev/og-portrait.jpg</image:loc>
+</image:image>
+<lastmod>2026-12-05T09:57:24.389Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://farrokhmehr.dev/fa/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://farrokhmehr.dev/en/" />
+<xhtml:link rel="alternate" hreflang="fa" href="https://farrokhmehr.dev/fa/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://farrokhmehr.dev/en/" />
+<image:image>
+<image:loc>https://farrokhmehr.dev/og-portrait.jpg</image:loc>
+</image:image>
+<lastmod>2026-12-05T09:57:24.389Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+</url>
+</urlset>
