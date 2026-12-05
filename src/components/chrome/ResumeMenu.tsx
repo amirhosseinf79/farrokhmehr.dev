@@ -7,6 +7,20 @@ import type { Dict } from "@/content/site";
 import { pdf, resumeFor, type VariantKey } from "@/content/resume";
 import { Download } from "@/components/ui/Icons";
 
+const EDGE = 16;
+
+/**
+ * The panel is anchored to one edge of its trigger, but on a phone the trigger
+ * can sit anywhere in a wrapped row, so slide the panel back inside the viewport.
+ */
+function keepInView(el: HTMLElement) {
+  gsap.set(el, { x: 0 });
+  const { left, right } = el.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth;
+  const dx = left < EDGE ? EDGE - left : right > vw - EDGE ? vw - EDGE - right : 0;
+  if (dx) gsap.set(el, { x: dx });
+}
+
 /**
  * The PDF is what most employers came for, so it is one click from anywhere:
  * a small popover with both role-specific resumes in both languages.
@@ -39,6 +53,7 @@ export function ResumeMenu({
     if (!el) return;
     if (open) {
       gsap.set(el, { display: "block" });
+      keepInView(el);
       if (!prefersReducedMotion())
         gsap.fromTo(el, { opacity: 0, y: side === "top" ? 8 : -8, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "expo.out" });
       el.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
@@ -51,11 +66,14 @@ export function ResumeMenu({
     if (!open) return;
     const onDown = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onResize = () => panel.current && keepInView(panel.current);
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
     };
   }, [open]);
 

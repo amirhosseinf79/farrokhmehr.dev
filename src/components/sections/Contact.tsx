@@ -50,25 +50,30 @@ export function Contact({ locale, dict }: { locale: Locale; dict: Dict }) {
               </p>
             )}
 
-            <div data-reveal="up" className="mt-10 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${email}`}
-                className="group inline-flex h-14 min-w-0 items-center gap-3 rounded-full bg-accent pe-6 ps-5 text-small font-semibold text-accent-ink transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 sm:text-body"
-              >
-                <Mail />
-                <span className="truncate" dir="ltr">{email}</span>
-              </a>
-              <button
-                type="button"
-                onClick={copy}
-                aria-label={c.copy}
-                className="relative grid size-14 place-items-center rounded-full border border-line-strong text-text transition-colors duration-300 hover:border-accent hover:text-accent"
-              >
-                {copied ? <Check /> : <Copy />}
-              </button>
-              <span ref={toast} role="status" aria-live="polite" className={`text-small text-ok ${copied ? "" : "sr-only"}`}>
-                {copied ? c.copied : ""}
-              </span>
+            {/* The address is too long to share a line with the round copy button in a
+                narrow column, so there the two stack and the copy button says what it does. */}
+            <div data-reveal="up" className="@container mt-10">
+              <div className="flex flex-col gap-3 @md:flex-row @md:flex-wrap @md:items-center">
+                <a
+                  href={`mailto:${email}`}
+                  className="group inline-flex h-14 min-w-0 items-center justify-center gap-3 rounded-full bg-accent pe-6 ps-5 text-small font-semibold text-accent-ink transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 @md:justify-start sm:text-body @max-md:gap-2.5 @max-md:px-4 @max-md:text-[0.8125rem]"
+                >
+                  <Mail className="shrink-0" />
+                  <span className="truncate" dir="ltr">{email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={copy}
+                  aria-label={c.copy}
+                  className="relative inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-line-strong px-6 text-small font-medium text-text transition-colors duration-300 hover:border-accent hover:text-accent @md:size-14 @md:px-0"
+                >
+                  {copied ? <Check /> : <Copy />}
+                  <span className="@md:hidden">{copied ? c.copied : c.copy}</span>
+                </button>
+                <span ref={toast} role="status" aria-live="polite" className={`text-small text-ok ${copied ? "@max-md:sr-only" : "sr-only"}`}>
+                  {copied ? c.copied : ""}
+                </span>
+              </div>
             </div>
 
             <ul className="mt-10 flex flex-wrap gap-3" data-reveal="up" data-reveal-stagger>
