@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: 1
+      # Microsoft Clarity project id (Settings → Variables → Actions). Empty: no tracking.
+      NEXT_PUBLIC_CLARITY_ID: ${{ vars.CLARITY_ID }}
     steps:
       - uses: actions/checkout@v7
 

@@ -9,6 +9,7 @@ import { initScript } from "@/lib/initScript";
 import { structuredData } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { LanguageTransition } from "@/components/chrome/LanguageTransition";
+import { Clarity } from "@/components/chrome/Clarity";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
@@ -78,6 +79,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <SmoothScroll>{children}</SmoothScroll>
         <div className="grain" aria-hidden="true" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale)) }} />
+        <Clarity />
       </body>
     </html>
   );
