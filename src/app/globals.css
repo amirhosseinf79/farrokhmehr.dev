@@ -315,14 +315,14 @@ html:lang(fa) .accent-word {
   background-position: 100% 100%;
 }
 
-/* Newest ledger row slides in from above (ADA diagram) */
+/* Newest MCP call rises into the transcript (ADA diagram) */
 @keyframes row-in {
   from {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(12px);
   }
 }
-.ledger-row:first-child {
+.mcp-row:last-child {
   animation: row-in 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

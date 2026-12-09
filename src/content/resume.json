@@ -267,9 +267,9 @@
             {
               "name": "ADA",
               "what": "Gamified language-learning platform",
-              "stack": "Django · DRF · Go · PostgreSQL · Redis · Celery · WebSocket · pytest · Docker",
+              "stack": "Django · DRF · Go · MCP · PostgreSQL · Redis · Celery · WebSocket · pytest · Docker",
               "bullets": [
-                "<b>In-app currency that cannot double-spend:</b> separated XP from spendable credits and recorded every change in a ledger, using atomic transactions and row locks; subscription limits are enforced on the server.",
+                "<b>MCP server for AI content agents:</b> agents with revocable tokens write, review, publish and undo content through the same validation, permissions and conflict checks as the admin panel; every save records who reviewed it, and limits come from config.",
                 "<b>Real-time without overloading Django:</b> live features run in a Go service that talks to Django through signed internal APIs and read-only database access; slow AI requests go to Celery workers.",
                 "Business rules kept out of HTTP views; 390+ test files cover accounts, learning, games and social features; CI/CD with GitHub Actions."
               ]
@@ -588,9 +588,9 @@
             {
               "name": "ADA",
               "what": "پلتفرم بازی‌محور یادگیری زبان",
-              "stack": "Django · DRF · Go · PostgreSQL · Redis · Celery · WebSocket · pytest · Docker",
+              "stack": "Django · DRF · Go · MCP · PostgreSQL · Redis · Celery · WebSocket · pytest · Docker",
               "bullets": [
-                "<b>اعتبار درون‌برنامه‌ای بدون خرج دوباره:</b> امتیاز XP را از اعتبار قابل خرج جدا کردم و هر تغییر را در دفتر تراکنش با تراکنش اتمیک و قفل رکورد ثبت کردم؛ محدودیت‌های اشتراک در سرور اعمال می‌شوند.",
+                "<b>سرور MCP برای ایجنت‌های محتوا:</b> ایجنت‌های هوش مصنوعی با توکن قابل ابطال محتوا را می‌نویسند، بازبینی و منتشر می‌کنند و در صورت نیاز برمی‌گردانند؛ همه از همان مسیر اعتبارسنجی، سطح دسترسی و تشخیص تداخل پنل ادمین می‌گذرد، بازبین هر ذخیره ثبت می‌شود و محدودیت‌ها از تنظیمات خوانده می‌شوند.",
                 "<b>بلادرنگ بدون فشار روی Django:</b> قابلیت‌های زنده در سرویس Go اجرا می‌شوند که از طریق API داخلی امضاشده و دسترسی فقط‌خواندنی به دیتابیس با Django ارتباط دارد؛ درخواست‌های کند هوش مصنوعی به workerهای Celery می‌روند.",
                 "منطق کسب‌وکار از viewهای HTTP جداست؛ بیش از ۳۹۰ فایل تست حساب کاربری، آموزش، بازی و بخش اجتماعی را پوشش می‌دهند؛ CI/CD با GitHub Actions."
               ]

@@ -99,7 +99,20 @@ const en = {
   diagrams: {
     renthub: { adapters: "one adapter per site", core: "PlatformService", queue: "Asynq workers", out: "villa calendar" },
     rokh: { socket: "1 socket, many streams", book: "Order book", last: "only the newest point is redrawn" },
-    ada: { xp: "XP", credits: "Credits", ledger: "Ledger", rows: ["Lesson finished", "Used a hint", "7-day streak", "Bought an avatar"], lock: "locked" },
+    ada: {
+      session: "MCP session",
+      running: "running",
+      stages: ["Token", "Validate", "Conflict", "Review", "Publish"],
+      path: "One write path, shared with the admin panel",
+      results: {
+        guide: "9 record types allowed",
+        find: "3 matches",
+        get: "revision 41",
+        rejected: "AI review: 1 blocker, nothing written",
+        published: "published · revision 42",
+        undone: "undone · back to revision 41",
+      },
+    },
     rona: { tx: "One transaction", order: "order", stock: "stock reserved", outbox: "outbox message", queue: "RabbitMQ", worker: "Celery worker", sms: "SMS sent", crash: "worker crashed", retry: "delivered again" },
     reelvo: { app: "PWA", api: "Django API", cache: "Redis cache", provider: "TMDB provider", hit: "from cache", miss: "not cached" },
   },
@@ -239,7 +252,20 @@ const fa: Dict = {
   diagrams: {
     renthub: { adapters: "برای هر سایت یک adapter", core: "PlatformService", queue: "workerهای Asynq", out: "تقویم ویلا" },
     rokh: { socket: "یک سوکت، چند جریان", book: "دفتر سفارش", last: "فقط آخرین نقطه دوباره کشیده می‌شود" },
-    ada: { xp: "XP", credits: "اعتبار", ledger: "دفتر تراکنش", rows: ["درس تمام شد", "از راهنما استفاده کرد", "هفت روز پشت سر هم", "خرید آواتار"], lock: "در حال ثبت" },
+    ada: {
+      session: "نشست MCP",
+      running: "در حال اجرا",
+      stages: ["توکن", "سنجش", "تداخل", "بازبینی", "انتشار"],
+      path: "یک مسیر نوشتن، مشترک با پنل ادمین",
+      results: {
+        guide: "۹ نوع رکورد مجاز",
+        find: "۳ نتیجه",
+        get: "نسخه ۴۱",
+        rejected: "بازبینی AI: یک ایراد جدی، چیزی ثبت نشد",
+        published: "منتشر شد · نسخه ۴۲",
+        undone: "برگردانده شد · نسخه ۴۱",
+      },
+    },
     rona: { tx: "یک تراکنش", order: "سفارش", stock: "رزرو موجودی", outbox: "پیام در outbox", queue: "RabbitMQ", worker: "Celery worker", sms: "پیامک رفت", crash: "worker از کار افتاد", retry: "دوباره تحویل شد" },
     reelvo: { app: "PWA", api: "API جنگو", cache: "کش Redis", provider: "TMDB provider", hit: "از کش", miss: "در کش نبود" },
   },
