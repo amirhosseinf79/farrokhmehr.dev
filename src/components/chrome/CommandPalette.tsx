@@ -6,6 +6,7 @@ import { otherLocale, type Locale } from "@/i18n";
 import type { Dict } from "@/content/site";
 import { pdf, resume, type VariantKey } from "@/content/resume";
 import { toggleTheme } from "@/lib/theme";
+import { revealEmail, useEmail } from "@/lib/email";
 import { useLenis, useScrollTo } from "@/components/motion/SmoothScroll";
 import { goToLocale } from "./LanguageTransition";
 import { ArrowUpRight, Check, Copy, Download, Github, Linkedin, Mail } from "@/components/ui/Icons";
@@ -51,6 +52,7 @@ export function CommandPalette({ locale, dict }: { locale: Locale; dict: Dict })
   const listId = useId();
   const scrollTo = useScrollTo();
   const lenis = useLenis();
+  const email = useEmail();
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -89,11 +91,11 @@ export function CommandPalette({ locale, dict }: { locale: Locale; dict: Dict })
         id: "copy-email",
         group: "actions",
         label: p.copyEmail,
-        hint: resume.contact.email,
+        hint: email ?? undefined,
         keywords: "email mail copy ایمیل",
         icon: <Copy width={16} height={16} />,
         run: () => {
-          navigator.clipboard?.writeText(resume.contact.email).then(() => setCopied(true));
+          navigator.clipboard?.writeText(revealEmail()).then(() => setCopied(true));
           return "keep";
         },
       },
@@ -118,10 +120,10 @@ export function CommandPalette({ locale, dict }: { locale: Locale; dict: Dict })
         id: "mail",
         group: "links",
         label: "Email",
-        hint: resume.contact.email,
+        hint: email ?? undefined,
         keywords: "email mail ایمیل",
         icon: <Mail width={16} height={16} />,
-        run: () => void (window.location.href = `mailto:${resume.contact.email}`),
+        run: () => void (window.location.href = `mailto:${revealEmail()}`),
       },
       {
         id: "github",
@@ -142,7 +144,7 @@ export function CommandPalette({ locale, dict }: { locale: Locale; dict: Dict })
         run: () => void window.open(`https://www.${resume.contact.linkedin}`, "_blank", "noopener"),
       },
     ];
-  }, [dict, p, locale, scrollTo]);
+  }, [dict, p, locale, scrollTo, email]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

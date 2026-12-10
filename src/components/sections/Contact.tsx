@@ -5,23 +5,24 @@ import { gsap } from "@/lib/gsap";
 import { index, type Locale } from "@/i18n";
 import type { Dict } from "@/content/site";
 import { pdf, resume, resumeFor } from "@/content/resume";
+import { openMail, revealEmail, useEmail } from "@/lib/email";
 import { Accent } from "@/components/ui/Accent";
 import { ArrowUpRight, Check, Copy, Download, Github, Linkedin, Mail } from "@/components/ui/Icons";
 
 export function Contact({ locale, dict }: { locale: Locale; dict: Dict }) {
   const c = dict.contact;
-  const email = resume.contact.email;
+  const email = useEmail();
   const [copied, setCopied] = useState(false);
   const toast = useRef<HTMLSpanElement>(null);
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(revealEmail());
       setCopied(true);
       if (toast.current) gsap.fromTo(toast.current, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" });
       setTimeout(() => setCopied(false), 2400);
     } catch {
-      window.location.href = `mailto:${email}`;
+      window.location.href = `mailto:${revealEmail()}`;
     }
   };
 
@@ -55,11 +56,16 @@ export function Contact({ locale, dict }: { locale: Locale; dict: Dict }) {
             <div data-reveal="up" className="@container mt-10">
               <div className="flex flex-col gap-3 @md:flex-row @md:flex-wrap @md:items-center">
                 <a
-                  href={`mailto:${email}`}
+                  href={email ? `mailto:${email}` : "#contact"}
+                  onClick={openMail}
                   className="group inline-flex h-14 min-w-0 items-center justify-center gap-3 rounded-full bg-accent pe-6 ps-5 text-small font-semibold text-accent-ink transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 @md:justify-start sm:text-body @max-md:gap-2.5 @max-md:px-4 @max-md:text-[0.8125rem]"
                 >
                   <Mail className="shrink-0" />
-                  <span className="truncate" dir="ltr">{email}</span>
+                  {email ? (
+                    <span className="truncate" dir="ltr">{email}</span>
+                  ) : (
+                    <span className="truncate">{c.emailCta}</span>
+                  )}
                 </a>
                 <button
                   type="button"

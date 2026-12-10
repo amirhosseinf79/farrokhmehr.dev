@@ -11,6 +11,7 @@ Writes src/content/resume.json and copies output/pdf/*.pdf to public/resume/.
 """
 from __future__ import annotations
 
+import base64
 import importlib.util
 import json
 import shutil
@@ -30,6 +31,18 @@ def load_content(resume_dir: Path):
     return module
 
 
+def public_contact(contact: dict) -> dict:
+    """Contact data safe to ship in the site's HTML and JS bundles.
+
+    The phone number is left out (the site never shows it) and the email address is
+    stored reversed and base64-encoded, so no plain address reaches the build for
+    scrapers to match. src/lib/email.ts decodes it in the browser.
+    """
+    public = {k: v for k, v in contact.items() if k not in ("phone", "email")}
+    public["emailCode"] = base64.b64encode(contact["email"][::-1].encode("ascii")).decode("ascii")
+    return public
+
+
 def entries(rows):
     return [dict(zip(("title", "company", "type", "date", "scope"), row)) for row in rows]
 
@@ -38,7 +51,7 @@ def main() -> None:
     resume_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_RESUME
     c = load_content(resume_dir)
 
-    data: dict = {"contact": c.CONTACT, "name": c.NAME, "locales": {}}
+    data: dict = {"contact": public_contact(c.CONTACT), "name": c.NAME, "locales": {}}
     for lang in ("en", "fa"):
         data["locales"][lang] = {
             "location": c.META[lang]["location"],

@@ -3,14 +3,16 @@
 import type { Locale } from "@/i18n";
 import type { Dict } from "@/content/site";
 import { resume } from "@/content/resume";
+import { openMail, useEmail } from "@/lib/email";
 import { TehranClock } from "@/components/hero/TehranClock";
 import { useScrollTo } from "@/components/motion/SmoothScroll";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
   const f = dict.footer;
   const scrollTo = useScrollTo();
+  const email = useEmail();
   const links = [
-    { href: `mailto:${resume.contact.email}`, label: "Email" },
+    { href: email ? `mailto:${email}` : "#contact", label: "Email" },
     { href: `https://${resume.contact.github}`, label: "GitHub" },
     { href: `https://www.${resume.contact.linkedin}`, label: "LinkedIn" },
   ];
@@ -21,7 +23,10 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
         <ul className="flex gap-6 md:justify-center">
           {links.map((l) => (
             <li key={l.label}>
-              <a href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener me" } : {})} className="transition-colors hover:text-accent">
+              <a
+                href={l.href}
+                {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener me" } : { onClick: openMail })}
+                className="transition-colors hover:text-accent">
                 {l.label}
               </a>
             </li>

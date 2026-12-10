@@ -25,7 +25,8 @@ type LocaleResume = {
 };
 
 type Resume = {
-  contact: { phone: string; email: string; github: string; linkedin: string };
+  /** emailCode: the address reversed and base64-encoded; read it through src/lib/email.ts. */
+  contact: { emailCode: string; github: string; linkedin: string; website: string };
   name: Record<Locale, string>;
   locales: Record<Locale, LocaleResume>;
 };

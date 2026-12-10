@@ -107,7 +107,6 @@ export function structuredData(locale: Locale) {
           { "@type": "Language", name: "Persian", alternateName: "fa" },
           { "@type": "Language", name: "English", alternateName: "en" },
         ],
-        email: `mailto:${resume.contact.email}`,
         address: { "@type": "PostalAddress", addressLocality: "Tehran", addressCountry: "IR" },
         alumniOf: { "@type": "CollegeOrUniversity", "@id": UNIVERSITY, name: bachelor?.school },
         // completed degrees only; the MSc is still in progress
