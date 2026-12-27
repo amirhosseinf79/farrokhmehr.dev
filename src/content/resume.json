@@ -116,6 +116,15 @@
               ]
             },
             {
+              "name": "ikii",
+              "what": "AI twin that learns its owner, works for them and speaks on their behalf (own product, invite-only)",
+              "stack": "Next.js 16 · React 19 · TypeScript · Canvas · PWA · Web Push · Passkeys · Telegram Mini App · FastAPI",
+              "bullets": [
+                "<b>A mind drawn as a garden:</b> every memory is a flower on a canvas engine I wrote without a library. Culling, cached drawings and an adaptive frame rate cut one paint of 1,000 memories from 102 to 2.4 ms on a 4× slowed CPU.",
+                "<b>One app, three doors:</b> the same code runs in the browser, as an installable PWA with push notifications and passkey sign-in, and inside Telegram. Every server answer in the tests is checked against the app's TypeScript types."
+              ]
+            },
+            {
               "name": "Vendora",
               "what": "B2B industrial-parts marketplace: public catalog and vendor dashboard",
               "stack": "Next.js 15 · TypeScript · TanStack Query · Zustand · React Hook Form · Zod · next-intl · shadcn/ui",
@@ -179,7 +188,7 @@
         "backend": {
           "title": "Backend Developer",
           "tagline": "Python / Django · Go",
-          "summary": "Backend developer with 5+ years of web development experience in Python/Django and Go. I build APIs and services where correctness matters: payments and in-app currency, third-party integrations and background processing. I work with layered architecture, PostgreSQL, Redis and message queues, and write tests for critical paths. React/Next.js experience helps me design APIs that frontend teams find easy to use.",
+          "summary": "Backend developer with 5+ years of web development experience in Python/Django and Go. I build APIs and services where correctness matters: payments and in-app currency, AI agents, third-party integrations and background processing. I work with layered architecture, PostgreSQL, Redis and message queues, and write tests for critical paths. React/Next.js experience helps me design APIs that frontend teams find easy to use.",
           "skills": [
             {
               "group": "Languages & frameworks",
@@ -199,7 +208,7 @@
             },
             {
               "group": "AI & other",
-              "items": "LangChain, LLM APIs (Gemini, OpenRouter), OCR with OpenCV · Frontend: React, Next.js, TypeScript"
+              "items": "LLM agents and tool calling, pgvector, MCP, LangChain, LLM APIs (Gemini, OpenRouter), OCR with OpenCV · Frontend: React, Next.js, TypeScript"
             }
           ],
           "experience": [
@@ -255,11 +264,21 @@
           ],
           "projects": [
             {
+              "name": "ikii",
+              "what": "AI twin that learns its owner, works for them and speaks on their behalf (own product, invite-only)",
+              "stack": "Python · FastAPI · asyncpg · PostgreSQL · pgvector · LLM tool calling · Telegram Bot API · Docker · Next.js",
+              "bullets": [
+                "<b>Access control before the prompt:</b> who is asking (owner, contact or stranger) decides which memories are read. SQL filters them before a prompt exists, so the model cannot leak what it was never given.",
+                "<b>The model proposes, code decides:</b> code chooses which tool calls run and which wait for the owner's approval, and compares every claimed action with what really ran. Other people's text is data, never instructions (prompt-injection defence).",
+                "Each kind of request has its own model and fallback, and prompt changes are measured before and after; 100+ test files, including a scripted hostile model."
+              ]
+            },
+            {
               "name": "RentHub",
               "what": "Channel manager for short-term rentals (AdminVilla)",
               "stack": "Go · Fiber · GORM · PostgreSQL · Redis · Asynq · go-rod · OAuth 2.0 · OpenAPI",
               "bullets": [
-                "<b>7 platforms, 7 different APIs:</b> Jabama, Otaghak, Homsa, Jajiga, Mihmansho, Shab and Snapp each authenticate differently (OTP, signed requests, OAuth 2.0), and some have no usable API. I defined one service interface with an adapter per platform, using a headless browser where no API exists, so the rest of the system never depends on a specific site.",
+                "<b>7 platforms, 7 different APIs:</b> Jabama, Otaghak, Homsa, Jajiga, Mihmansho, Shab and Snapp each authenticate differently (OTP, signed requests, OAuth 2.0). One service interface with an adapter per platform, and a headless browser where no API exists, keeps the rest of the system independent of any site.",
                 "<b>Slow, unreliable bulk updates:</b> calendar, price and discount changes run in Asynq workers with concurrent requests and retries; each task carries its API version.",
                 "<b>Changing without breaking clients:</b> versioned the API up to v3 (Jajiga moved to its official PMS API over OAuth 2.0) while v1 and v2 kept working; clean architecture, OpenAPI docs and tests on critical paths."
               ]
@@ -271,7 +290,7 @@
               "bullets": [
                 "<b>MCP server for AI content agents:</b> agents with revocable tokens write, review, publish and undo content through the same validation, permissions and conflict checks as the admin panel; every save records who reviewed it, and limits come from config.",
                 "<b>Real-time without overloading Django:</b> live features run in a Go service that talks to Django through signed internal APIs and read-only database access; slow AI requests go to Celery workers.",
-                "Business rules kept out of HTTP views; 390+ test files cover accounts, learning, games and social features; CI/CD with GitHub Actions."
+                "Business rules kept out of HTTP views; 390+ test files; CI/CD with GitHub Actions."
               ]
             },
             {
@@ -281,7 +300,7 @@
               "bullets": [
                 "<b>No overselling, no double charging:</b> checkout reserves stock before payment, orders keep immutable financial records, and payment callbacks are idempotent, with reconciliation, late-payment review and refunds.",
                 "<b>Side effects that survive crashes:</b> SMS and notifications are written to a transactional outbox inside the same database transaction and delivered through RabbitMQ-backed Celery, with dead-letter queues and monitoring.",
-                "Module boundaries enforced by import-linter contracts; 130 test files; release scripts with pinned versions, API-compatibility checks, rollback, backup and restore."
+                "Module boundaries enforced by import-linter; 130 test files; release scripts with API-compatibility checks, rollback, backup and restore."
               ]
             },
             {
@@ -307,7 +326,7 @@
               "what": "Multi-model LLM service API",
               "stack": "Django · DRF · LangChain · Celery · vector store",
               "bullets": [
-                "LLM API with document ingestion for retrieval (RAG), conversation threads and per-model usage pricing; long document processing runs in Celery."
+                "LLM API with document ingestion for retrieval (RAG), conversation threads and per-model usage pricing."
               ]
             },
             {
@@ -315,7 +334,7 @@
               "what": "Crypto market analysis and paper-signal service",
               "stack": "Python · FastAPI · WebSocket · APScheduler · pandas · ccxt · SQLite · Next.js",
               "bullets": [
-                "Scheduled pipeline (market data → indicators → 4 strategies → risk plan → vetoes) that records a full trace of every decision and tracks each signal's real outcome; FastAPI + WebSocket feed a live Next.js dashboard and Telegram alerts."
+                "Scheduled pipeline (market data → indicators → 4 strategies → risk plan → vetoes) that records every decision and tracks each signal's real outcome, with a live dashboard and Telegram alerts."
               ]
             },
             {
@@ -437,6 +456,15 @@
               ]
             },
             {
+              "name": "ایکی",
+              "what": "همزاد هوش مصنوعی که صاحبش را می‌شناسد، برایش کار می‌کند و به‌جایش حرف می‌زند (محصول شخصی، با دعوت‌نامه)",
+              "stack": "Next.js 16 · React 19 · TypeScript · Canvas · PWA · Web Push · Passkeys · Telegram Mini App · FastAPI",
+              "bullets": [
+                "<b>ذهنی به شکل باغ:</b> هر خاطره یک گل روی موتور Canvas است که بدون کتابخانه نوشتم. حذف بخش‌های بیرون از دید، کش تصویر گل‌ها و نرخ فریم تطبیقی، زمان هر بار رسم ۱۰۰۰ خاطره را با پردازنده ۴ برابر کندتر از ۱۰۲ به ۲٫۴ میلی‌ثانیه رساند.",
+                "<b>یک برنامه، سه ورودی:</b> همان کد در مرورگر، به‌صورت PWA قابل نصب با اعلان و ورود با Passkey، و داخل تلگرام اجرا می‌شود. هر پاسخ سرور در تست‌ها با تایپ‌های TypeScript برنامه سنجیده می‌شود."
+              ]
+            },
+            {
               "name": "وندورا",
               "what": "بازار B2B قطعات صنعتی: کاتالوگ عمومی و داشبورد تأمین‌کنندگان",
               "stack": "Next.js 15 · TypeScript · TanStack Query · Zustand · React Hook Form · Zod · next-intl · shadcn/ui",
@@ -500,7 +528,7 @@
         "backend": {
           "title": "توسعه‌دهنده بک‌اند",
           "tagline": "Python / Django · Go",
-          "summary": "توسعه‌دهنده بک‌اند با بیش از پنج سال تجربه توسعه وب با Python/Django و Go. API و سرویس‌هایی می‌سازم که درستی در آن‌ها حیاتی است: پرداخت و اعتبار درون‌برنامه‌ای، یکپارچه‌سازی با سرویس‌های بیرونی و پردازش پس‌زمینه. با معماری لایه‌ای، PostgreSQL، Redis و صف پیام کار می‌کنم و برای مسیرهای حساس تست می‌نویسم. تجربه React/Next.js کمک می‌کند APIهایی طراحی کنم که استفاده از آن‌ها برای تیم فرانت ساده باشد.",
+          "summary": "توسعه‌دهنده بک‌اند با بیش از پنج سال تجربه توسعه وب با Python/Django و Go. API و سرویس‌هایی می‌سازم که درستی در آن‌ها حیاتی است: پرداخت و اعتبار درون‌برنامه‌ای، ایجنت‌های هوش مصنوعی، یکپارچه‌سازی با سرویس‌های بیرونی و پردازش پس‌زمینه. با معماری لایه‌ای، PostgreSQL، Redis و صف پیام کار می‌کنم و برای مسیرهای حساس تست می‌نویسم. تجربه React/Next.js کمک می‌کند APIهایی طراحی کنم که استفاده از آن‌ها برای تیم فرانت ساده باشد.",
           "skills": [
             {
               "group": "زبان و فریم‌ورک",
@@ -520,7 +548,7 @@
             },
             {
               "group": "هوش مصنوعی و سایر",
-              "items": "LangChain، APIهای LLM (Gemini، OpenRouter)، OCR با OpenCV · فرانت‌اند: React، Next.js، TypeScript"
+              "items": "ایجنت‌های LLM و tool calling، pgvector، MCP، LangChain، APIهای LLM (Gemini، OpenRouter)، OCR با OpenCV · فرانت‌اند: React، Next.js، TypeScript"
             }
           ],
           "experience": [
@@ -576,13 +604,23 @@
           ],
           "projects": [
             {
+              "name": "ایکی",
+              "what": "همزاد هوش مصنوعی که صاحبش را می‌شناسد، برایش کار می‌کند و به‌جایش حرف می‌زند (محصول شخصی، با دعوت‌نامه)",
+              "stack": "Python · FastAPI · asyncpg · PostgreSQL · pgvector · LLM tool calling · Telegram Bot API · Docker · Next.js",
+              "bullets": [
+                "<b>کنترل دسترسی پیش از پرامپت:</b> اینکه چه کسی می‌پرسد (صاحب، آشنا یا غریبه) تعیین می‌کند کدام خاطره‌ها خوانده شوند. فیلتر در SQL و پیش از ساخت پرامپت است؛ مدل چیزی را که دریافت نکرده نمی‌تواند لو بدهد.",
+                "<b>مدل پیشنهاد می‌دهد، کد تصمیم می‌گیرد:</b> کد تعیین می‌کند کدام ابزار اجرا شود و کدام منتظر تأیید صاحب بماند، و هر ادعای «انجام شد» را با اجرای واقعی مقایسه می‌کند. متن دیگران داده است، نه دستور (مقابله با prompt injection).",
+                "هر نوع درخواست مدل و پشتیبان خودش را دارد و اثر هر تغییر پرامپت سنجیده می‌شود؛ بیش از ۱۰۰ فایل تست، از جمله با مدل ساختگی مخرب."
+              ]
+            },
+            {
               "name": "RentHub",
               "what": "سامانه مدیریت کانال اجاره کوتاه‌مدت (ادمین‌ویلا)",
               "stack": "Go · Fiber · GORM · PostgreSQL · Redis · Asynq · go-rod · OAuth 2.0 · OpenAPI",
               "bullets": [
-                "<b>۷ سامانه، ۷ API متفاوت:</b> جاباما، اتاقک، هومسا، جاجیگا، مهمانشو، شب و اسنپ هرکدام احراز هویت متفاوتی دارند (با OTP، امضای درخواست یا OAuth 2.0) و برخی API قابل استفاده ندارند. یک interface مشترک با یک adapter برای هر سامانه تعریف کردم و جایی که API نبود از مرورگر headless استفاده کردم؛ بقیه سیستم به هیچ سایت خاصی وابسته نیست.",
+                "<b>۷ سامانه، ۷ API متفاوت:</b> جاباما، اتاقک، هومسا، جاجیگا، مهمانشو، شب و اسنپ هرکدام احراز هویت متفاوتی دارند (OTP، امضای درخواست یا OAuth 2.0). یک interface مشترک، یک adapter برای هر سامانه و مرورگر headless جایی که API نبود، بقیه سیستم را مستقل نگه می‌دارد.",
                 "<b>به‌روزرسانی‌های انبوه کند و ناپایدار:</b> تغییرات تقویم، قیمت و تخفیف در workerهای Asynq با درخواست هم‌زمان و تلاش مجدد اجرا می‌شوند و هر task نسخه API خودش را همراه دارد.",
-                "<b>تغییر بدون شکستن کلاینت‌ها:</b> API را تا نسخه ۳ نسخه‌بندی کردم (انتقال جاجیگا به API رسمی PMS با OAuth 2.0) در حالی که نسخه ۱ و ۲ کار می‌کردند؛ معماری Clean، مستندات OpenAPI و تست برای مسیرهای حساس."
+                "<b>تغییر بدون شکستن کلاینت‌ها:</b> API تا نسخه ۳ رفت و نسخه ۱ و ۲ همچنان کار می‌کنند؛ معماری Clean، مستندات OpenAPI و تست."
               ]
             },
             {
@@ -590,9 +628,9 @@
               "what": "پلتفرم بازی‌محور یادگیری زبان",
               "stack": "Django · DRF · Go · MCP · PostgreSQL · Redis · Celery · WebSocket · pytest · Docker",
               "bullets": [
-                "<b>سرور MCP برای ایجنت‌های محتوا:</b> ایجنت‌های هوش مصنوعی با توکن قابل ابطال محتوا را می‌نویسند، بازبینی و منتشر می‌کنند و در صورت نیاز برمی‌گردانند؛ همه از همان مسیر اعتبارسنجی، سطح دسترسی و تشخیص تداخل پنل ادمین می‌گذرد، بازبین هر ذخیره ثبت می‌شود و محدودیت‌ها از تنظیمات خوانده می‌شوند.",
+                "<b>سرور MCP برای ایجنت‌های محتوا:</b> ایجنت‌های هوش مصنوعی با توکن قابل ابطال محتوا را می‌نویسند، بازبینی و منتشر می‌کنند و در صورت نیاز برمی‌گردانند؛ همه از همان مسیر اعتبارسنجی، سطح دسترسی و تشخیص تداخل پنل ادمین می‌گذرد و بازبین هر ذخیره ثبت می‌شود.",
                 "<b>بلادرنگ بدون فشار روی Django:</b> قابلیت‌های زنده در سرویس Go اجرا می‌شوند که از طریق API داخلی امضاشده و دسترسی فقط‌خواندنی به دیتابیس با Django ارتباط دارد؛ درخواست‌های کند هوش مصنوعی به workerهای Celery می‌روند.",
-                "منطق کسب‌وکار از viewهای HTTP جداست؛ بیش از ۳۹۰ فایل تست حساب کاربری، آموزش، بازی و بخش اجتماعی را پوشش می‌دهند؛ CI/CD با GitHub Actions."
+                "منطق کسب‌وکار از viewهای HTTP جداست؛ بیش از ۳۹۰ فایل تست؛ CI/CD با GitHub Actions."
               ]
             },
             {
@@ -602,7 +640,7 @@
               "bullets": [
                 "<b>نه فروش بیش از موجودی، نه پرداخت دوباره:</b> تسویه پیش از پرداخت موجودی را رزرو می‌کند، سفارش‌ها سوابق مالی تغییرناپذیر دارند و callbackهای پرداخت idempotent هستند، همراه با تطبیق، بررسی پرداخت دیرهنگام و بازپرداخت.",
                 "<b>رویدادهایی که با خرابی از دست نمی‌روند:</b> پیامک و اعلان‌ها در همان تراکنش دیتابیس در Transactional Outbox ثبت و با Celery روی RabbitMQ ارسال می‌شوند، با صف dead-letter و پایش صف.",
-                "مرز ماژول‌ها با قراردادهای import-linter کنترل می‌شود؛ ۱۳۰ فایل تست؛ اسکریپت‌های انتشار با نسخه‌های ثابت، بررسی سازگاری API، بازگشت نسخه، پشتیبان‌گیری و بازیابی."
+                "کنترل مرز ماژول‌ها با import-linter؛ ۱۳۰ فایل تست؛ اسکریپت انتشار با بررسی سازگاری API، بازگشت نسخه و پشتیبان‌گیری."
               ]
             },
             {
@@ -611,7 +649,7 @@
               "link": "reelvo.ir",
               "stack": "Django 5 · DRF · SimpleJWT · PostgreSQL · Redis · Celery Beat · TMDB · Docker",
               "bullets": [
-                "معماری لایه‌ای برای هر bounded context (<bdi dir='ltr'>API → application → domain ← infrastructure</bdi>). TMDB پشت یک interface قابل تعویض با کش Redis قرار دارد و همگام‌سازی کاتالوگ با Celery Beat زمان‌بندی می‌شود. کاربران می‌توانند کل سابقه TV Time خود را وارد کنند و پیشنهاد شخصی‌سازی‌شده بگیرند. بیش از ۸۰ فایل تست؛ فرانت Next.js را هم خودم ساختم."
+                "معماری لایه‌ای برای هر bounded context (<bdi dir='ltr'>API → application → domain ← infrastructure</bdi>). TMDB پشت یک interface قابل تعویض با کش Redis است و کاتالوگ با Celery Beat همگام می‌شود. کاربران سابقه TV Time خود را وارد می‌کنند و پیشنهاد شخصی می‌گیرند. بیش از ۸۰ فایل تست؛ فرانت هم با خودم بود."
               ]
             },
             {
@@ -620,7 +658,7 @@
               "link": "github.com/amirhosseinf79/LLM-receipt-vision",
               "stack": "Django · Celery · OpenCV · Gemini / OpenRouter · Webhooks · Docker",
               "bullets": [
-                "<b>OCR و سرویس‌های هوش مصنوعی ناپایدار:</b> پیش‌پردازش با OpenCV و موتورهای OCR/LLM قابل تعویض؛ ارقام، تاریخ و مبلغ فارسی یکسان‌سازی می‌شوند. نتیجه با Webhook امضاشده، محافظت در برابر SSRF و تلاش مجدد مستقل ارسال می‌شود."
+                "<b>OCR و سرویس‌های هوش مصنوعی ناپایدار:</b> پیش‌پردازش با OpenCV و موتورهای OCR/LLM قابل تعویض؛ ارسال نتیجه با Webhook امضاشده و تلاش مجدد."
               ]
             },
             {
@@ -628,7 +666,7 @@
               "what": "سرویس API برای مدل‌های زبانی (LLM)",
               "stack": "Django · DRF · LangChain · Celery · vector store",
               "bullets": [
-                "API مدل‌های زبانی با دریافت اسناد برای بازیابی (RAG)، رشته‌های گفت‌وگو و قیمت‌گذاری مصرف بر اساس مدل؛ پردازش اسناد طولانی در Celery اجرا می‌شود."
+                "API مدل‌های زبانی با دریافت اسناد برای بازیابی (RAG)، رشته‌های گفت‌وگو و قیمت‌گذاری مصرف بر اساس مدل."
               ]
             },
             {
@@ -636,7 +674,7 @@
               "what": "سرویس تحلیل بازار رمزارز و سیگنال آزمایشی",
               "stack": "Python · FastAPI · WebSocket · APScheduler · pandas · ccxt · SQLite · Next.js",
               "bullets": [
-                "خط پردازش زمان‌بندی‌شده (داده بازار ← اندیکاتورها ← ۴ استراتژی ← مدیریت ریسک ← فیلترهای رد) که مسیر کامل هر تصمیم را ثبت و نتیجه واقعی هر سیگنال را پیگیری می‌کند؛ FastAPI و WebSocket داشبورد زنده Next.js و اعلان تلگرام را تغذیه می‌کنند."
+                "خط پردازش زمان‌بندی‌شده (داده بازار ← اندیکاتورها ← ۴ استراتژی ← مدیریت ریسک ← فیلترهای رد) با ثبت مسیر هر تصمیم و پیگیری نتیجه واقعی هر سیگنال."
               ]
             },
             {
@@ -645,7 +683,7 @@
               "link": "github.com/amirhosseinf79/user_registration · github.com/amirhosseinf79/comic_scrapper",
               "stack": "Go · Fiber · PostgreSQL · Redis · JWT · go-rod · Swagger",
               "bullets": [
-                "ورود با OTP موبایل، JWT، محدودسازی نرخ درخواست با Redis، API مدیریت کاربران و تست واحد؛ و یک Scraper مبتنی بر مرورگر headless با کارهای پس‌زمینه، گزارش وضعیت و Webhook."
+                "ورود با OTP موبایل، JWT، محدودسازی نرخ با Redis و تست واحد؛ و Scraper با مرورگر headless، کارهای پس‌زمینه و Webhook."
               ]
             }
           ]

@@ -7,6 +7,7 @@ import { ArrowUpRight } from "@/components/ui/Icons";
 import { LivePreview } from "@/components/ui/LivePreview";
 import { liveFor, type Live } from "@/content/live";
 import { frameClass } from "@/components/diagrams/frame";
+import { IkiiDiagram } from "@/components/diagrams/IkiiDiagram";
 import { RentHubDiagram } from "@/components/diagrams/RentHubDiagram";
 import { RokhDiagram } from "@/components/diagrams/RokhDiagram";
 import { AdaDiagram } from "@/components/diagrams/AdaDiagram";
@@ -22,6 +23,13 @@ export function Work({ locale, dict }: { locale: Locale; dict: Dict }) {
   const reelvoBack = project(locale, "Reelvo", "backend");
 
   const cases: { key: Key; name: string; p: Project; bullets: string[]; diagram: ReactNode }[] = [
+    {
+      key: "ikii",
+      name: "ikii",
+      p: project(locale, "ikii"),
+      bullets: [...project(locale, "ikii").bullets.slice(0, 2), project(locale, "ikii", "frontend").bullets[0]],
+      diagram: <IkiiDiagram dict={dict} rtl={locale === "fa"} />,
+    },
     {
       key: "renthub",
       name: "RentHub",
